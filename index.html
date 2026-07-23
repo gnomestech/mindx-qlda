@@ -1,0 +1,516 @@
+"<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Thông Tin Phòng Chống Bạo Lực Học Đường - Trường Học An Toàn</title>
+    <meta name="description" content="Hệ thống quản lý thông báo và hỗ trợ học sinh phòng chống bạo lực học đường">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" fill="#2F6690"/>
+                    </svg>
+                    <span class="logo-text">Trường Học An Toàn</span>
+                </div>
+                <nav class="nav" id="nav">
+                    <a href="#" class="nav-link active">Trang chủ</a>
+                    <a href="#" class="nav-link">Giới thiệu</a>
+                    <a href="#" class="nav-link">Tài liệu</a>
+                    <a href="#" class="nav-link">Tin tức</a>
+                    <a href="#" class="nav-link">Liên hệ</a>
+                </nav>
+                <button class="btn-login" id="logoutBtn">Đăng xuất</button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h1 class="hero-title">Cùng xây dựng môi trường học đường an toàn</h1>
+                    <p class="hero-description">
+                        Hệ thống quản lý thông báo và hỗ trợ học sinh một cách chuyên nghiệp, 
+                        bảo mật và hiệu quả. Chúng tôi cam kết bảo vệ các em khỏi mọi hình thức bạo lực học đường.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn btn-primary">Tìm hiểu ngay</a>
+                        <a href="#" class="btn btn-secondary" id="reportBtn">Báo cáo sự việc</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-image">
+                        <svg viewBox="0 0 400 300" fill="none">
+                            <circle cx="200" cy="150" r="120" fill="#E3F2FD" opacity="0.5"/>
+                            <circle cx="180" cy="130" r="80" fill="#2F6690" opacity="0.2"/>
+                            <path d="M150 180C150 180 170 200 200 200C230 200 250 180 250 180" stroke="#2F6690" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="180" cy="140" r="8" fill="#2F6690"/>
+                            <circle cx="220" cy="140" r="8" fill="#2F6690"/>
+                            <rect x="140" y="100" width="120" height="140" rx="60" fill="#C97A3D" opacity="0.1"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Categories -->
+    <section class="categories" id="about">
+        <div class="container">
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#2F6690" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Kiến thức phòng chống bạo lực</h3>
+                    <p class="category-description">Tài liệu và hướng dẫn về nhận biết và phòng tránh bạo lực học đường</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="8" r="4" stroke="#2F6690" stroke-width="2"/>
+                            <path d="M6 21V19C6 16.7909 7.79086 15 10 15H14C16.2091 15 18 16.7909 18 19V21" stroke="#2F6690" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Tư vấn tâm lý</h3>
+                    <p class="category-description">Kết nối với chuyên gia tâm lý để được hỗ trợ và tư vấn miễn phí</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" stroke="#C97A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 2V8H20" stroke="#C97A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Báo cáo sự việc</h3>
+                    <p class="category-description">Gửi thông tin báo cáo một cách bảo mật và ẩn danh nếu bạn muốn</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M4 19.5C4 18.837 4.26339 18.2011 4.73223 17.7322C5.20107 17.2634 5.83696 17 6.5 17H20" stroke="#C97A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.5 2H20V22H6.5C5.83696 22 5.20107 21.7366 4.73223 21.2678C4.26339 20.7989 4 20.163 4 19.5V4.5C4 3.83696 4.26339 3.20107 4.73223 2.73223C5.20107 2.26339 5.83696 2 6.5 2Z" stroke="#C97A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Tài liệu dành cho học sinh</h3>
+                    <p class="category-description">Sách, video và tài liệu giáo dục về kỹ năng sống an toàn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Articles -->
+    <section class="articles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Bài viết nổi bật</h2>
+                <p class="section-subtitle">Các bài viết và hướng dẫn hữu ích nhất</p>
+            </div>
+            <!--    -->
+            <div class="container">
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="#2F6690" stroke-width="2"/>
+                        <path d="M21 21L16.5 16.5" stroke="#2F6690" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Tìm kiếm bài viết...">
+                </div>
+            </div>
+            <div class="articles-grid" id="articlesGrid">
+                <!-- Articles sẽ được tạo bởi JavaScript -->
+            </div>
+            <div class="text-center">
+                <button class="btn btn-outline" id="loadMoreBtn">Xem thêm bài viết</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="statistics">
+        <div class="container">
+            <div class="statistics-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="120">0</div>
+                    <div class="stat-label">Bài viết</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="30">0</div>
+                    <div class="stat-label">Chuyên viên</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="250">0</div>
+                    <div class="stat-label">Lượt hỗ trợ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label">Người dùng</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Process -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Quy trình hỗ trợ</h2>
+                <p class="section-subtitle">Ba bước can thiệp hiệu quả</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-number">01</div>
+                    <div class="process-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#2F6690" stroke-width="2"/>
+                            <path d="M12 8V12L14 14" stroke="#2F6690" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">Chặn từ xa</h3>
+                    <p class="process-description">Phát hiện sớm các dấu hiệu bạo lực qua hệ thống giám sát và báo cáo</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">02</div>
+                    <div class="process-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M9 11L12 14L22 4" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">Gỡ từ sớm</h3>
+                    <p class="process-description">Can thiệp kịp thời để ngăn chặn tình trạng leo thang</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">03</div>
+                    <div class="process-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="#2F6690" stroke-width="2"/>
+                            <path d="M23 21V19C23 18.0 22.5 17 22 16.5" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.5C17 4 17.5 5 17.5 6C17.5 7 17 8 16 8.5" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">Can thiệp</h3>
+                    <p class="process-description">Hỗ trợ tâm lý và giải quyết vấn đề với sự tham gia của các bên liên quan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="news">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Tin tức mới</h2>
+                <p class="section-subtitle">Cập nhật thông tin mới nhất</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">15 tháng 5, 2025</span>
+                        <h3 class="news-title">Hội thảo phòng chống bạo lực học đường năm 2025</h3>
+                        <p class="news-excerpt">Sự kiện quy tụ các chuyên gia giáo dục, tâm lý học và đại diện nhà trường...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">12 tháng 5, 2025</span>
+                        <h3 class="news-title">10 dấu hiệu nhận biết con bị bắt nạt ở trường</h3>
+                        <p class="news-excerpt">Phụ huynh cần chú ý những thay đổi trong hành vi và tâm lý của con em mình...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">10 tháng 5, 2025</span>
+                        <h3 class="news-title">Kỹ năng tự bảo vệ cho học sinh tiểu học</h3>
+                        <p class="news-excerpt">Chương trình đào tạo kỹ năng sống cơ bản cho các em học sinh từ lớp 1 đến lớp 5...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">8 tháng 5, 2025</span>
+                        <h3 class="news-title">Tâm lý học đường: Làm gì khi con bị xa lánh?</h3>
+                        <p class="news-excerpt">Chuyên gia tư vấn cách giúp trẻ hòa nhập và xây dựng mối quan hệ lành mạnh...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">5 tháng 5, 2025</span>
+                        <h3 class="news-title">Hotline hỗ trợ 24/7 chính thức hoạt động</h3>
+                        <p class="news-excerpt">Dịch vụ tư vấn miễn phí qua điện thoại giúp học sinh và phụ huynh được hỗ trợ kịp thời...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">3 tháng 5, 2025</span>
+                        <h3 class="news-title">Vai trò của giáo viên trong phòng chống bạo lực</h3>
+                        <p class="news-excerpt">Đào tạo giáo viên nhận biết và xử lý các tình huống bạo lực học đường...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">1 tháng 5, 2025</span>
+                        <h3 class="news-title">Bạo lực mạng xã hội: Mối đe dọa mới</h3>
+                        <p class="news-excerpt">Hiểu về cyberbullying và cách bảo vệ con em trong môi trường số...</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <div class="news-placeholder"></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">28 tháng 4, 2025</span>
+                        <h3 class="news-title">Câu chuyện thành công: Từ nạn nhân đến người truyền cảm hứng</h3>
+                        <p class="news-excerpt">Chia sẻ hành trình vượt qua bạo lực học đường của các em học sinh...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Câu hỏi thường gặp</h2>
+                <p class="section-subtitle">Giải đáp các thắc mắc phổ biến</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Làm sao để báo cáo ẩn danh?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 9L12 16L5 9" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Bạn có thể sử dụng chức năng "Báo cáo ẩn danh" trên trang web. Chúng tôi cam kết không thu thập bất kỳ thông tin cá nhân nào có thể định danh bạn. Tất cả các báo cáo đều được mã hóa và xử lý một cách bảo mật tuyệt đối.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Khi bị bắt nạt nên làm gì?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 9L12 16L5 9" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Trước hết, hãy giữ bình tĩnh và tìm đến người lớn đáng tin cậy (phụ huynh, giáo viên, tư vấn viên). Đừng đối đầu trực tiếp với kẻ bắt nạt. Ghi chép lại các sự việc và bằng chứng nếu có. Liên hệ với chúng tôi qua hotline 24/7 hoặc gửi báo cáo trực tuyến để được hỗ trợ kịp thời.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Thông tin có được bảo mật không?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 9L12 16L5 9" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Hoàn toàn được bảo mật. Chúng tôi tuân thủ nghiêm ngặt các quy định về bảo vệ dữ liệu cá nhân. Mọi thông tin bạn chia sẻ chỉ được sử dụng cho mục đích hỗ trợ và bảo vệ bạn. Chỉ những chuyên viên được ủy quyền mới có quyền truy cập thông tin, và họ đều phải tuân thủ quy tắc bảo mật nghiêm ngặt.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Tôi có thể liên hệ với chuyên viên tâm lý không?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 9L12 16L5 9" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Có, chúng tôi có đội ngũ chuyên viên tâm lý giàu kinh nghiệm sẵn sàng hỗ trợ bạn. Bạn có thể đặt lịch tư vấn qua trang web hoặc gọi hotline. Dịch vụ tư vấn hoàn toàn miễn phí cho học sinh và phụ huynh.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Làm thế nào để nhận biết con bị bạo lực học đường?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 9L12 16L5 9" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Một số dấu hiệu cần chú ý: thay đổi hành vi đột ngột, không muốn đến trường, suy giảm học tập, xuất hiện vết thương không rõ nguyên nhân, mất hoặc hỏng đồ dùng thường xuyên, thay đổi thói quen ăn uống và ngủ nghỉ, trở nên thu mình và ít giao tiếp. Hãy quan tâm và lắng nghe con để kịp thời phát hiện và can thiệp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" fill="#2F6690"/>
+                        </svg>
+                        <span class="logo-text">Trường Học An Toàn</span>
+                    </div>
+                    <p class="footer-description">
+                        Hệ thống quản lý thông báo và hỗ trợ học sinh phòng chống bạo lực học đường. 
+                        Chúng tôi cam kết tạo môi trường học tập an toàn cho mọi học sinh.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-title">Liên kết nhanh</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tài liệu</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-title">Hỗ trợ</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                        <li><a href="#">Hướng dẫn sử dụng</a></li>
+                        <li><a href="#">Báo cáo sự việc</a></li>
+                        <li><a href="#">Tư vấn tâm lý</a></li>
+                        <li><a href="#">Liên hệ với chúng tôi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-title">Thông tin liên hệ</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M3 8L10.89 13.26C11.5416 13.6728 12.4584 13.6728 13.11 13.26L21 8M5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19Z" stroke="#2F6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>contact@truonghocantoan.edu.vn</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M22 16.92V19.92C22 20.48 21.54 20.95 20.99 20.97C19.38 21.11 17.71 21.11 16.1 20.97C13.48 20.74 11.03 19.98 8.72 18.82C6.56 17.74 4.63 16.24 3 14.37C1.33 12.44 0.21 10.2 0.03 7.75C-0.01 7.07 0.01 6.38 0.09 5.7C0.15 5.22 0.49 4.8 0.92 4.54C1.47 4.21 2.05 3.92 2.67 3.72C3.17 3.56 3.69 3.88 3.85 4.38L5.23 8.93C5.38 9.4 5.2 9.92 4.79 10.21L3.51 11.14C3.03 11.48 2.96 12.16 3.35 12.6C4.45 13.92 5.76 15.06 7.23 15.99C7.68 16.28 8.28 16.19 8.62 15.78L9.8 14.35C10.11 13.98 10.64 13.84 11.1 14.02L15.43 15.74C15.96 15.94 16.24 16.54 16.04 17.07C15.82 17.66 15.55 18.22 15.24 18.75C14.94 19.25 14.39 19.56 13.81 19.58C12.76 19.62 11.71 19.62 10.66 19.58" stroke="#C97A3D" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>Hotline: 1900-xxxx</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#C97A3D" stroke-width="2"/>
+                                <path d="M12 6V12L16 14" stroke="#C97A3D" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>Hỗ trợ 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cổng thông tin phòng chống bạo lực học đường. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Support Popup -->
+    <div class="popup-overlay" id="supportPopup">
+        <div class="popup-content">
+            <button class="popup-close" id="closePopup">&times;</button>
+            <h2 class="popup-title">Bạn cần được hỗ trợ?</h2>
+            <p class="popup-description">
+                Gửi câu hỏi hoặc phản ánh tới chuyên viên tâm lý của trường một cách an toàn và bảo mật.
+            </p>
+            <div class="popup-buttons">
+                <button class="btn btn-primary btn-block" id="askExpertBtn">Gửi câu hỏi cho chuyên viên</button>
+                <button class="btn btn-secondary btn-block" id="reportIncidentBtn">Báo cáo bạo lực học đường</button>
+            </div>
+            <button class="btn-text" id="laterBtn">Để sau</button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5M5 12L12 5L19 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- Logout Popup -->
+<div class="popup-overlay" id="logoutPopup">
+
+    <div class="popup-content">
+
+        <button class="popup-close" id="closeLogout">&times;</button>
+
+        <h2 class="popup-title">
+            Xác nhận đăng xuất
+        </h2>
+
+        <p class="popup-description">
+            Bạn có chắc chắn muốn đăng xuất?
+        </p>
+
+        <div class="popup-buttons">
+
+            <button class="btn btn-primary" id="confirmLogout">
+                Có
+            </button>
+
+            <button class="btn btn-outline" id="cancelLogout">
+                Không
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
