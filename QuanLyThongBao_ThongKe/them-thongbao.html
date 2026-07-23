@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Thông báo - Hệ thống Quản lý</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" />
+                    </svg>
+                </div>
+                <span class="system-name">Admin Panel</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="thongbao.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>
+                    <span>Thông báo</span>
+                </a>
+                <a href="them-thongbao.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    <span>Thêm thông báo</span>
+                </a>
+                <a href="thongke.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                    </svg>
+                    <span>Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" onclick="logoutAdmin(); return false;">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
+                    </svg>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Thêm Thông báo Mới</h1>
+                    <p class="breadcrumb">Tạo thông báo mới cho hệ thống</p>
+                </div>
+                <div class="header-right">
+                    <a href="thongbao.html" class="btn btn-outline">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"
+                            style="margin-right: 0.5rem;">
+                            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                        </svg>
+                        Quay lại
+                    </a>
+                </div>
+            </header>
+
+            <!-- Form Content -->
+            <div class="form-container">
+                <form class="form-card" id="notificationForm" onsubmit="handleSubmit(event)">
+                    <!-- Basic Info -->
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Tiêu đề *</label>
+                            <input type="text" class="form-input" id="title" placeholder="Nhập tiêu đề thông báo"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Danh mục *</label>
+                            <select class="form-select" id="category" required>
+                                <option value="">Chọn danh mục</option>
+                                <option value="Học tập">Học tập</option>
+                                <option value="Sự kiện">Sự kiện</option>
+                                <option value="Thông báo chung">Thông báo chung</option>
+                                <option value="Khẩn cấp">Khẩn cấp</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Trạng thái *</label>
+                            <select class="form-select" id="status" required>
+                                <option value="draft">Nháp</option>
+                                <option value="published">Xuất bản</option>
+                                <option value="hidden">Ẩn</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Đối tượng *</label>
+                            <select class="form-select" id="audience" required>
+                                <option value="all">Tất cả</option>
+                                <option value="students">Sinh viên</option>
+                                <option value="teachers">Giảng viên</option>
+                                <option value="staff">Nhân viên</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Ngày bắt đầu</label>
+                            <input type="date" class="form-input" id="startDate">
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Nội dung *</label>
+                            <textarea class="form-textarea" id="content" placeholder="Nhập nội dung thông báo..."
+                                required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Hình ảnh</label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">📷</div>
+                                <p class="upload-text">Kéo thả ảnh vào đây hoặc click để chọn</p>
+                                <p class="upload-hint">PNG, JPG, GIF tối đa 5MB</p>
+                                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div id="imagePreview" class="image-preview" style="display: none;">
+                                <img id="previewImg" class="preview-image" alt="Preview">
+                                <button type="button" class="remove-image" onclick="removeImage()">✕</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline btn-lg"
+                            onclick="window.location.href='thongbao.html'">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"
+                                style="margin-right: 0.5rem;">
+                                <path
+                                    d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+                            </svg>
+                            Lưu thông báo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+    <!-- Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Upload area functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        let selectedFile = null;
+        let currentImageUrl = '';
+        let editingId = null;
+
+        // Check if editing
+        const urlParams = new URLSearchParams(window.location.search);
+        editingId = urlParams.get('id');
+
+        if (editingId) {
+            document.getElementById('pageTitle').textContent = 'Chỉnh sửa Thông báo';
+            document.querySelector('.breadcrumb').textContent = 'Cập nhật thông báo';
+            document.getElementById('submitBtn').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin-right: 0.5rem;"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>Cập nhật';
+            loadNotificationData(editingId);
+        }
+
+        // Upload area events
+        uploadArea.addEventListener('click', () => imageInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleImageSelect(file);
+            }
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleImageSelect(file);
+            }
+        });
+
+        function handleImageSelect(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Ảnh quá lớn! Vui lòng chọn ảnh dưới 5MB', 'error');
+                return;
+            }
+            selectedFile = file;
+            currentImageUrl = '';
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                uploadArea.style.display = 'none';
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            selectedFile = null;
+            currentImageUrl = '';
+            imageInput.value = '';
+            previewImg.src = '';
+            uploadArea.style.display = 'block';
+            imagePreview.style.display = 'none';
+        }
+
+        async function loadNotificationData(id) {
+            try {
+                const doc = await db.collection('notifications').doc(id).get();
+                if (doc.exists) {
+                    const data = doc.data();
+                    document.getElementById('title').value = data.title || '';
+                    document.getElementById('category').value = data.category || '';
+                    document.getElementById('status').value = data.status || 'draft';
+                    document.getElementById('audience').value = data.audience || 'all';
+                    document.getElementById('content').value = data.content || '';
+
+                    if (data.startDate) {
+                        const date = data.startDate.toDate();
+                        document.getElementById('startDate').value = date.toISOString().split('T')[0];
+                    }
+
+                    if (data.imageUrl) {
+                        currentImageUrl = data.imageUrl;
+                        previewImg.src = data.imageUrl;
+                        uploadArea.style.display = 'none';
+                        imagePreview.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading notification:', error);
+                showToast('Không thể tải dữ liệu', 'error');
+            }
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></div> Đang lưu...';
+
+            try {
+                let imageUrl = '';
+
+                if (selectedFile) {
+                    imageUrl = await uploadImageToCloudinary(selectedFile);
+                } else if (editingId && currentImageUrl) {
+                    imageUrl = currentImageUrl;
+                }
+
+                const data = {
+                    title: document.getElementById('title').value,
+                    category: document.getElementById('category').value,
+                    status: document.getElementById('status').value,
+                    audience: document.getElementById('audience').value,
+                    content: document.getElementById('content').value,
+                    imageUrl: imageUrl,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                const startDate = document.getElementById('startDate').value;
+                if (startDate) {
+                    data.startDate = firebase.firestore.Timestamp.fromDate(new Date(startDate));
+                }
+
+                if (editingId) {
+                    await db.collection('notifications').doc(editingId).update(data);
+                    showToast('Cập nhật thông báo thành công!', 'success');
+                } else {
+                    data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                    data.views = 0;
+                    await db.collection('notifications').add(data);
+                    showToast('Thêm thông báo thành công!', 'success');
+                }
+
+                setTimeout(() => {
+                    window.location.href = 'thongbao.html';
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error saving notification:', error);
+                showToast('Lỗi khi lưu thông báo!', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = editingId ? 'Cập nhật' : 'Lưu thông báo';
+            }
+        }
+
+        // Hàm upload ảnh lên Cloudinary
+        const CLOUDINARY_CLOUD_NAME = "ditvrgkeb";
+        const CLOUDINARY_UPLOAD_PRESET = "quan-ly-thong-bao";
+        async function uploadImageToCloudinary(file) {
+            if (!file) return '';
+
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+            const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+            // Gửi request upload ảnh
+            const response = await fetch(url, { method: "POST", body: formData });
+            if (!response.ok) throw new Error("Upload failed");
+            const data = await response.json();
+            return data.secure_url; // Trả về URL của ảnh đã upload
+        }
+
+    </script>
+</body>
+
+</html>
