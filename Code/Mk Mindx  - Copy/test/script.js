@@ -458,3 +458,94 @@ window.addEventListener('load', () => {
     console.log('%cHệ thống phòng chống bạo lực học đường', 'font-size: 14px; color: #4A5568;');
     console.log('%c© 2025 - Tất cả quyền được bảo lưu', 'font-size: 12px; color: #718096;');
 });
+
+// ========================================
+// Hero Slider
+// ========================================
+
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroImages = document.querySelectorAll(".hero-image");
+const heroDots = document.querySelectorAll(".dot");
+
+const prevHero = document.getElementById("prevHero");
+const nextHero = document.getElementById("nextHero");
+
+let currentSlide = 0;
+
+// Show a specific slide
+function showSlide(index) {
+
+    // Hide all slides
+    heroSlides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    // Remove active dot
+    heroDots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+
+    heroImages.forEach(image => {
+        image.classList.remove("active");
+    });
+
+    // Show current slide
+    heroSlides[index].classList.add("active");
+
+    //show current image
+    heroImages[index].classList.add("active");
+
+    // Activate current dot
+    heroDots[index].classList.add("active");
+}
+
+// Next button
+nextHero.addEventListener("click", () => {
+
+    currentSlide++;
+
+    if (currentSlide >= heroSlides.length) {
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+
+});
+
+// Previous button
+prevHero.addEventListener("click", () => {
+
+    currentSlide--;
+
+    if (currentSlide < 0) {
+        currentSlide = heroSlides.length - 1;
+    }
+
+    showSlide(currentSlide);
+
+});
+
+// Click dots
+heroDots.forEach((dot, index) => {
+
+    dot.addEventListener("click", () => {
+
+        currentSlide = index;
+        showSlide(currentSlide);
+
+    });
+
+});
+
+// Auto slide every 10 seconds
+setInterval(() => {
+
+    currentSlide++;
+
+    if (currentSlide >= heroSlides.length) {
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+
+}, 10000);

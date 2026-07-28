@@ -157,11 +157,38 @@ body {
 }
 
 /* ========================================
-   Hero Section
+   Hero Section (Slider)
    ======================================== */
-.hero {
+
+   .hero {
     background: linear-gradient(135deg, #E3F2FD 0%, var(--bg-light) 100%);
     padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: relative;
+}
+
+.hero-slide {
+    display: none;
+    animation: fadeHero .5s ease;
+}
+
+.hero-slide.active {
+    display: block;
+}
+
+@keyframes fadeHero {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .hero-content {
@@ -192,6 +219,8 @@ body {
     flex-wrap: wrap;
 }
 
+/* Buttons */
+
 .btn {
     padding: 14px 32px;
     border-radius: var(--radius-sm);
@@ -206,24 +235,22 @@ body {
 
 .btn-primary {
     background: var(--primary-blue);
-    color: var(--white);
+    color: white;
 }
 
 .btn-primary:hover {
     background: #265573;
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
 }
 
 .btn-secondary {
     background: var(--primary-orange);
-    color: var(--white);
+    color: white;
 }
 
 .btn-secondary:hover {
     background: #B06932;
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
 }
 
 .btn-outline {
@@ -234,16 +261,12 @@ body {
 
 .btn-outline:hover {
     background: var(--primary-blue);
-    color: var(--white);
+    color: white;
 }
 
-.btn-block {
-    width: 100%;
-    text-align: center;
-}
+/* Hero Image */
 
 .hero-image {
-    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -252,15 +275,113 @@ body {
 .hero-image svg {
     width: 100%;
     max-width: 400px;
-    height: auto;
     animation: float 6s ease-in-out infinite;
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
 }
 
+/* ========================================
+   Slider Arrows
+   ======================================== */
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: var(--primary-blue);
+    font-size: 34px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: .3s;
+    z-index: 100;
+}
+
+.slider-btn:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-prev {
+    left: 25px;
+}
+
+.slider-next {
+    right: 25px;
+}
+
+/* ========================================
+   Slider Dots
+   ======================================== */
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #cfd8e3;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.dot.active {
+    background: var(--primary-blue);
+    transform: scale(1.2);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width:900px){
+
+.hero-content{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+
+.hero-buttons{
+    justify-content:center;
+}
+
+.hero-title{
+    font-size:38px;
+}
+
+.slider-btn{
+    width:48px;
+    height:48px;
+    font-size:28px;
+}
+
+.slider-prev{
+    left:10px;
+}
+
+.slider-next{
+    right:10px;
+}
+
+}
 /* ========================================
    Search Section
 ======================================== */
@@ -988,4 +1109,23 @@ body {
 
 .no-results p{
     color:#666;
+}
+
+/* Hero Images */
+
+.hero-image{
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-image.active{
+    display:flex;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:400px;
+    border-radius:20px;
+    animation:float 6s ease-in-out infinite;
 }

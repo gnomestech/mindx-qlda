@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tiếp nhận báo cáo</title>
+
+    <link rel="stylesheet" href="css/baocao.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            Tiếp nhận báo cáo
+
+        </h2>
+
+        <div class="header-right">
+
+            <input
+            type="text"
+            id="search"
+            placeholder="Tìm kiếm báo cáo...">
+
+            <a href="index.html">
+
+                <button class="back">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>STT</th>
+
+                <th>Tiêu đề</th>
+
+                <th>Người gửi</th>
+
+                <th>Danh mục</th>
+
+                <th>Mã BC</th>
+
+                <th>Trạng thái</th>
+
+                <th>Thao tác</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="reportTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <span class="close" id="close">&times;</span>
+
+        <h2>
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            Chi tiết báo cáo
+
+        </h2>
+
+        <div class="form-group">
+
+            <label>Người gửi</label>
+
+            <input
+            type="text"
+            id="fullname"
+            readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Danh mục</label>
+
+            <input
+            type="text"
+            id="className"
+            readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Mã báo cáo</label>
+
+            <input
+            type="text"
+            id="email"
+            readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>ID báo cáo</label>
+
+            <input
+            type="text"
+            id="date"
+            readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Tiêu đề</label>
+
+            <input
+            type="text"
+            id="title"
+            readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Nội dung báo cáo</label>
+
+            <textarea
+            id="content"
+            rows="6"
+            readonly></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Trạng thái hiện tại</label>
+
+            <input
+            type="text"
+            id="location"
+            readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Cập nhật trạng thái</label>
+
+            <div id="statusView">
+
+                <span id="statusText"></span>
+
+            </div>
+
+            <select id="statusSelect" style="display:none;">
+
+                <option value="Chưa xử lý">
+
+                    Chưa xử lý
+
+                </option>
+
+                <option value="Đang xử lý">
+
+                    Đang xử lý
+
+                </option>
+
+                <option value="Đã xử lý">
+
+                    Đã xử lý
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="button-group">
+
+            <button id="editBtn">
+
+                <i class="fa-solid fa-pen"></i>
+
+                Chỉnh sửa
+
+            </button>
+
+            <button
+            id="saveBtn"
+            style="display:none;">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Lưu
+
+            </button>
+
+            <button id="cancelBtn">
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Đóng
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/baocao.js"></script>
+
+</body>
+
+</html>
