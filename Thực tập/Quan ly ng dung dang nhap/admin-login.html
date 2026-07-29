@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập Quản Trị - Admin / Ban Giám Thị</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        
+        .admin-card { background-color: #1e293b; border-radius: 16px; padding: 40px 30px; width: 100%; max-width: 420px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); border: 1px solid #334155; }
+        .admin-header { text-align: center; margin-bottom: 25px; }
+        .admin-header i { font-size: 3rem; color: #e11d48; margin-bottom: 12px; }
+        .admin-header h1 { font-size: 1.4rem; color: #f8fafc; }
+        .admin-header p { font-size: 0.85rem; color: #94a3b8; margin-top: 4px; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px; font-weight: 600; }
+        .form-control { width: 100%; padding: 12px 14px; background-color: #0f172a; border: 1px solid #475569; border-radius: 8px; font-size: 0.95rem; color: #fff; outline: none; }
+        .form-control:focus { border-color: #e11d48; }
+
+        .btn-admin { width: 100%; padding: 12px; background-color: #e11d48; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-admin:hover { background-color: #be123c; }
+
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
+        .back-link a:hover { color: #fff; }
+
+        .error-msg { background-color: #881337; color: #fecdd3; padding: 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 15px; display: none; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-card">
+        <div class="admin-header">
+            <i class="fa-solid fa-user-shield"></i>
+            <h1>Cổng Quản Trị Hệ Thống</h1>
+            <p>Dành riêng cho Ban Giám Thị & Quản trị viên</p>
+        </div>
+
+        <div id="admin-error" class="error-msg">Tài khoản hoặc mật khẩu Admin không đúng!</div>
+
+        <form onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+                <label>Tài khoản Admin</label>
+                <input type="text" id="admin-user" class="form-control" placeholder="admin@school.edu.vn" required>
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu Quản trị</label>
+                <input type="password" id="admin-pass" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-admin"><i class="fa-solid fa-key"></i> Truy Cập Trang Quản Lý</button>
+        </form>
+
+        <div class="back-link">
+            <a href="login.html"><i class="fa-solid fa-arrow-left"></i> Quay lại trang dành cho Học sinh</a>
+        </div>
+    </div>
+
+    <script>
+        // TÀI KHOẢN ADMIN CỐ ĐỊNH HỆ THỐNG
+        const ADMIN_ACCOUNT = {
+            user: "admin@school.edu.vn",
+            pass: "admin123"
+        };
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('admin-user').value.trim();
+            const p = document.getElementById('admin-pass').value;
+            const errDiv = document.getElementById('admin-error');
+
+            if (u === ADMIN_ACCOUNT.user && p === ADMIN_ACCOUNT.pass) {
+                errDiv.style.display = 'none';
+                alert("Đăng nhập thành công với quyền Admin!");
+                // Chuyển thẳng sang trang Quản lý Tài khoản
+                window.location.href = "manage-users.html";
+            } else {
+                errDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

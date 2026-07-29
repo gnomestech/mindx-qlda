@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Dự Án Học Đường - Phong Cách Behance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           PHẦN 1: CSS STYLE (Giao diện nâng cao với Banner màu xanh dương chuyên nghiệp)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #191919;
+            padding-bottom: 60px;
+        }
+
+        /* Banner xanh dương chuyên nghiệp thay cho màu hồng cũ */
+        .banner {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            position: relative;
+        }
+
+        .main-wrapper {
+            max-width: 1300px;
+            margin: -80px auto 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- CỘT TRÁI: THÔNG TIN CÁ NHÂN --- */
+        .sidebar {
+            background: #ffffff;
+            padding: 30px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            align-self: start;
+            text-align: center;
+        }
+
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .profile-title {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        /* Định dạng cho phần giới thiệu ngắn dưới avatar */
+        .profile-bio {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: justify;
+            border-left: 3px solid #3498db;
+        }
+
+        .info-section {
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .info-section p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* --- CỘT PHẢI: KHU VỰC DỰ ÁN & CHUYỂN ĐỔI TAB --- */
+        .content-area {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Thanh Menu chọn Dự án */
+        .tabs-menu {
+            border-bottom: 2px solid #e1e1e1;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #7f8c8d;
+            padding-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: #3498db;
+        }
+
+        /* Trạng thái tab đang được chọn */
+        .tab-btn.active {
+            color: #2c3e50;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #3498db;
+        }
+
+        /* Cấu trúc nội dung từng Dự án (Mặc định ẩn đi) */
+        .project-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        /* Hiển thị dự án có class .active */
+        .project-content.active {
+            display: block;
+        }
+
+        .project-header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Lưới hiển thị các chức năng con bên trong mỗi dự án */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e1e1e1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer; /* Thay đổi con trỏ chuột thành hình bàn tay để biết card bấm được */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-image {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* Bộ màu gradient riêng biệt cho từng dự án */
+        .gr-1 { background: linear-gradient(135deg, #4a00e0, #8e2de2); }
+        .gr-2 { background: linear-gradient(135deg, #f12711, #f5af19); }
+        .gr-3 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        
+        .gr-school-1 { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+        .gr-school-2 { background: linear-gradient(135deg, #ee0979, #ff6a00); }
+        .gr-school-3 { background: linear-gradient(135deg, #0f2027, #203a43); }
+
+        .gr-game-1 { background: linear-gradient(135deg, #ff007f, #7f00ff); }
+        .gr-game-2 { background: linear-gradient(135deg, #1d976c, #93f9b9); }
+        .gr-game-3 { background: linear-gradient(135deg, #3a1c71, #d76d77); }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Hiệu ứng mượt mà khi đổi trang */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+                margin-top: -40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner"></div>
+
+    <div class="main-wrapper">
+        
+        <aside class="sidebar">
+            <div class="avatar-box">MX</div>
+            <h2 class="profile-name">Học Viên MindX</h2>
+            <p class="profile-title">Fullstack Web Developer</p>
+            
+            <div class="profile-bio">
+                Chào mọi người! Mình là một lập trình viên trẻ đầy nhiệt huyết, hiện đang theo học lộ trình phát triển Web chuyên sâu tại MindX. Mình luôn mong muốn dùng code để tạo ra các giải pháp số thực tế và lan tỏa những giá trị tích cực đến cộng đồng.
+            </div>
+            
+            <div class="info-section">
+                <h3>Mục Tiêu Phát Triển</h3>
+                <p>Ứng dụng công nghệ lập trình hiện đại để kiến tạo giải pháp số thông minh cho trường học và xã hội.</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Lộ Trình Học Tập</h3>
+                <p><strong>2024 - 2026:</strong><br>Hoàn thành xuất sắc các chứng chỉ Web nâng cao tại MindX Technology School.</p>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <nav class="tabs-menu">
+                <div class="tab-btn active" data-target="project-anti-bully">1. Phòng Chống Bạo Lực</div>
+                <div class="tab-btn" data-target="project-happy-school">2. Quản Lý Trường Học</div>
+                <div class="tab-btn" data-target="project-edu-game">3. Game Giáo Dục AI</div>
+            </nav>
+
+            <section id="project-anti-bully" class="project-content active">
+                <h3 class="project-header-title">Dự án: Trường Học Hạnh Phúc (Happy School Hub)</h3>
+                <div class="project-grid">
+                    <div class="card">
+                        <div class="card-image gr-1">🛡️</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Hộp Thư Ẩn Danh</h4>
+                            <p class="card-desc">Nơi tiếp nhận các câu chuyện, tâm sự thầm kín của học sinh cần giúp đỡ.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image gr-2">🚨</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Nút Báo Động SOS</h4>
+                            <p class="card-desc">Gửi cảnh báo khẩn cấp ẩn danh kèm vị trí tới Ban giám hiệu khi có bạo lực.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image gr-3">🧠</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Tư Vấn Tâm Lý AI</h4>
+                            <p class="card-desc">Chatbot hỗ trợ giải tỏa căng thẳng và đưa ra lời khuyên an toàn 24/7.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project-happy-school" class="project-content">
+                <h3 class="project-header-title">Dự án: Hệ Sinh Thái Giáo Dục Số (Smart School)</h3>
+                <div class="project-grid">
+                    <div class="card">
+                        <div class="card-image gr-school-1">📊</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Bảng Điểm Thông Minh</h4>
+                            <p class="card-desc">Tự động phân tích biểu đồ năng lực, dự đoán môn học thế mạnh của từng học sinh.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image gr-school-2">📅</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Thời Khóa Biểu Tự Động</h4>
+                            <p class="card-desc">Sắp xếp lịch học, lịch thi một cách khoa học tránh trùng lặp bằng thuật toán tối ưu.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image gr-school-3">💬</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Sổ Liên Lạc Điện Tử</h4>
+                            <p class="card-desc">Kênh tương tác trực tiếp theo thời gian thực giữa Giáo viên chủ nhiệm và Phụ huynh.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project-edu-game" class="project-content">
+                <h3 class="project-header-title">Dự án: Vũ Trụ Tri Thức (EduVerse AI)</h3>
+                <div class="project-grid">
+                    <div class="card">
+                        <div class="card-image gr-game-1">🎮</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Đấu Trường Toán Học</h4>
+                            <p class="card-desc">Game nhập vai giải các câu đố hình học và đại số lớp 9 để vượt ải, diệt quái vật.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image gr-game-2">🧪</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Phòng Thí Nghiệm Ảo</h4>
+                            <p class="card-desc">Mô phỏng các phản ứng Hóa học và hiện tượng Vật lý bằng đồ họa tương tác động.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image gr-game-3">📝</div>
+                        <div class="card-info">
+                            <h4 class="card-title">Thử Thách Luyện Đề</h4>
+                            <p class="card-desc">Hệ thống tạo đề thi thử vào lớp 10 bám sát cấu trúc form thi thực tế hàng năm.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // 1. CHỨC NĂNG CHUYỂN ĐỔI TAB MENU
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const projectContents = document.querySelectorAll('.project-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const targetProjectId = button.getAttribute('data-target');
+                projectContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(targetProjectId).classList.add('active');
+            });
+        });
+
+        // 2. CHỨC NĂNG CLICK CARD CHUYỂN LINK NGẪU NHIÊN
+        // Bạn có thể tự do thay đổi hoặc thêm bớt các đường link trong mảng này:
+        const randomLinks = [
+            "https://mindx.edu.vn",
+            "https://github.com",
+            "https://google.com",
+            "https://youtube.com",
+            "https://facebook.com"
+        ];
+
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Thuật toán lấy ngẫu nhiên 1 vị trí index trong mảng randomLinks
+                const randomIndex = Math.floor(Math.random() * randomLinks.length);
+                const targetLink = randomLinks[randomIndex];
+                
+                // Mở link ngẫu nhiên ở một tab mới trên trình duyệt
+                window.open(targetLink, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

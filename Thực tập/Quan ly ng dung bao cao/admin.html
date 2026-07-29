@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị - Hệ Thống Trường Học An Toàn</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; padding: 20px; }
+        .admin-container { max-width: 1280px; margin: 0 auto; }
+        
+        /* AUTH ROLE SWITCHER BAR (UC-AUTH-01) */
+        .auth-bar { background-color: #1e293b; color: white; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .role-selector { display: flex; gap: 10px; align-items: center; }
+        .role-btn { background-color: #475569; border: none; color: white; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+        .role-btn.active { background-color: #3b82f6; }
+        .role-btn:hover { background-color: #334155; }
+        
+        /* HEADER */
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; background-color: #fff; padding: 20px 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        header h1 { font-size: 1.5rem; color: #0f172a; }
+        header h1 i { color: #e11d48; margin-right: 10px; }
+
+        /* DASHBOARD CARDS */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .stat-card { background-color: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: space-between; }
+        .stat-card .info h3 { font-size: 0.85rem; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
+        .stat-card .info p { font-size: 1.8rem; font-weight: 700; color: #0f172a; }
+        .stat-card .icon { width: 48px; height: 48px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.3rem; }
+        .card-blue { background-color: #e0f2fe; color: #0369a1; }
+        .card-amber { background-color: #fef3c7; color: #b45309; }
+        .card-green { background-color: #dcfce7; color: #15803d; }
+        .card-rose { background-color: #ffe4e6; color: #9f1239; }
+
+        /* CONTENT PANEL */
+        .content-panel { background-color: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 25px; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        .panel-header h2 { font-size: 1.2rem; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+
+        /* BUTTONS */
+        .btn { padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; transition: 0.2s; }
+        .btn-primary { background-color: #3b82f6; color: white; }
+        .btn-primary:hover { background-color: #2563eb; }
+        .btn-secondary { background-color: #64748b; color: white; }
+        .btn-secondary:hover { background-color: #475569; }
+        .btn-success { background-color: #10b981; color: white; }
+        .btn-success:hover { background-color: #059669; }
+        .btn-danger { background-color: #ef4444; color: white; }
+        .btn-danger:hover { background-color: #dc2626; }
+
+        /* FILTER CONTROLS */
+        .filter-row { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+        .search-input, .select-input { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none; }
+        .search-input { min-width: 280px; flex-grow: 1; }
+        .select-input { min-width: 180px; }
+
+        /* DATA TABLE */
+        .table-container { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        th { background-color: #f8fafc; color: #64748b; padding: 14px 16px; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+        tr:hover { background-color: #f8fafc; }
+
+        /* BADGES */
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; text-align: center; display: inline-block; }
+        .status-pending { background-color: #fef3c7; color: #b45309; }
+        .status-investigating { background-color: #e0f2fe; color: #0369a1; }
+        .status-resolved { background-color: #dcfce7; color: #15803d; }
+        .status-rejected { background-color: #fee2e2; color: #b91c1c; }
+        .badge-anon { background-color: #f1f5f9; color: #475569; border: 1px dashed #cbd5e1; }
+        .badge-user { background-color: #e0f2fe; color: #0284c7; }
+
+        /* SYSTEM MODALS */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-box { background: white; width: 100%; max-width: 650px; border-radius: 16px; padding: 30px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); position: relative; animation: slideDown 0.3s ease; max-height: 90vh; overflow-y: auto; }
+        @keyframes slideDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .modal-close { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: #94a3b8; cursor: pointer; border: none; background: none; }
+        .modal-box h2 { font-size: 1.3rem; color: #0f172a; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.9rem; color: #334155; margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none; }
+        .form-control:focus { border-color: #3b82f6; }
+
+        /* ERROR MODAL */
+        .err-modal { max-width: 480px; text-align: center; border-left: 8px solid #ef4444; }
+        .err-modal i.error-icon { font-size: 3rem; color: #ef4444; margin-bottom: 15px; }
+        .err-code { background-color: #fee2e2; color: #b91c1c; font-family: monospace; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; display: inline-block; margin-top: 10px; }
+
+        #chart_div { width: 100%; height: 260px; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        
+        <div class="auth-bar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i>
+                <strong>Bộ lọc quyền xử lý:</strong>
+            </div>
+            <div class="role-selector">
+                <button class="role-btn active" onclick="switchRole('Giám thị')"><i class="fa-solid fa-user-tie"></i> Giám thị (Toàn quyền)</button>
+                <button class="role-btn" onclick="switchRole('Giáo viên')"><i class="fa-solid fa-user"></i> Giáo viên chủ nhiệm</button>
+                <button class="role-btn" onclick="switchRole('Ban Giám hiệu')"><i class="fa-solid fa-graduation-cap"></i> Ban Giám hiệu</button>
+            </div>
+        </div>
+
+        <header>
+            <div>
+                <h1><i class="fa-solid fa-shield-halved"></i> Hệ Thống Quản Trị - Trường Học An Toàn</h1>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 5px;">Kênh tiếp nhận hỗ trợ tư vấn & xử lý bạo lực học đường khẩn cấp</p>
+            </div>
+            <div style="text-align: right;">
+                <span id="current-user-tag" class="badge" style="background-color: #e11d48; color: white; padding: 6px 12px;">Quyền hạn: Giám thị</span>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="info">
+                    <h3>Tổng số báo cáo vụ việc</h3>
+                    <p id="stat-total">0</p>
+                </div>
+                <div class="icon card-blue"><i class="fa-solid fa-file-invoice"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="info">
+                    <h3>Chờ phản hồi / xử lý</h3>
+                    <p id="stat-pending">0</p>
+                </div>
+                <div class="icon card-amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="info">
+                    <h3>Đã giải quyết xong</h3>
+                    <p id="stat-resolved">0</p>
+                </div>
+                <div class="icon card-green"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="info">
+                    <h3>Báo cáo ẩn danh</h3>
+                    <p id="stat-anon">0</p>
+                </div>
+                <div class="icon card-rose"><i class="fa-solid fa-user-secret"></i></div>
+            </div>
+        </div>
+
+        <div class="content-panel" id="chart-panel">
+            <h2><i class="fa-solid fa-chart-pie" style="color: #3b82f6; margin-right: 8px;"></i> Thống kê phân loại phản ánh (Ẩn danh vs Thường)</h2>
+            <div id="chart_div"></div>
+        </div>
+
+        <div class="content-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-list-check" style="color: #0f172a;"></i> Danh Sách Tiếp Nhận & Xác Minh Vụ Việc</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-success" id="btn-export-reports" onclick="handleExport()">
+                        <i class="fa-solid fa-file-arrow-down"></i> Xuất bản lưu trữ vụ việc
+                    </button>
+                    <button class="btn btn-secondary" id="btn-config-types" onclick="openSettingsModal()">
+                        <i class="fa-solid fa-sliders"></i> Thiết lập phân loại bạo lực
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <input type="text" id="search-box" class="search-input" placeholder="Tìm kiếm theo tiêu đề hoặc nội dung..." oninput="renderTable()">
+                <select id="filter-status" class="select-input" onchange="renderTable()">
+                    <option value="ALL">Tất cả trạng thái</option>
+                    <option value="Chờ phản hồi">Chờ phản hồi</option>
+                    <option value="Đang xác minh">Đang xác minh</option>
+                    <option value="Đã giải quyết">Đã giải quyết</option>
+                    <option value="Bản nháp">Bản nháp</option>
+                    <option value="Bác bỏ/Sai sự thật">Bác bỏ/Sai sự thật</option>
+                </select>
+                <select id="filter-anon" class="select-input" onchange="renderTable()">
+                    <option value="ALL">Tất cả hình thức gửi</option>
+                    <option value="true">Ẩn danh</option>
+                    <option value="false">Thông thường</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Vụ Việc</th>
+                            <th>Tiêu Đề / Nội Dung Phản Ánh</th>
+                            <th>Loại Hình / Mức độ</th>
+                            <th>Người Gửi</th>
+                            <th>Ngày Gửi</th>
+                            <th>Trạng Thái</th>
+                            <th>Hành Động Xử Lý</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('detail-modal')">×</button>
+            <h2><i class="fa-solid fa-hand-holding-hand" style="color: #e11d48;"></i> Hồ Sơ Chi Tiết & Phương Án Bảo Vệ Học Sinh</h2>
+            
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
+                <h3 id="view-title" style="font-size: 1.1rem; color: #0f172a; margin-bottom: 6px;">Tên báo cáo vụ việc</h3>
+                <p style="font-size: 0.85rem; color: #64748b;">
+                    Hình thức: <span id="view-anon-badge" class="badge">Ẩn danh</span> | 
+                    Loại bạo lực: <span id="view-type" style="font-weight: 600;">Bạo lực thể chất</span> | 
+                    Ngày gửi: <span id="view-date">16/07/2026</span>
+                </p>
+            </div>
+            
+            <div class="form-group">
+                <label>Nội dung học sinh tường trình:</label>
+                <div id="view-content" style="background-color: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; line-height: 1.5; max-height: 200px; overflow-y: auto;">
+                    Nội dung tường trình...
+                </div>
+            </div>
+
+            <div class="form-group" id="view-media-section" style="display: none;">
+                <label>Tệp tin đính kèm / Bằng chứng:</label>
+                <div id="view-media-container" style="margin-top: 5px; font-weight: bold; color: #2b5b84;">
+                </div>
+            </div>
+
+            <div class="form-group" id="resolution-section">
+                <label>Biện pháp xử lý & Phản hồi cho học sinh <span style="color: #ef4444;">*</span></label>
+                <textarea id="resolution-comment" class="form-control" placeholder="Nhập phản hồi hoặc hành động can thiệp..." style="height: 100px;"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px;" id="modal-actions-container">
+                <button type="button" class="btn btn-secondary" onclick="updateStatus('Đang xác minh')"><i class="fa-solid fa-magnifying-glass"></i> Tiến hành xác minh</button>
+                <button type="button" class="btn btn-danger" onclick="updateStatus('Bác bỏ/Sai sự thật')"><i class="fa-solid fa-user-slash"></i> Bác bỏ (Sai sự thật)</button>
+                <button type="button" class="btn btn-success" onclick="updateStatus('Đã giải quyết')"><i class="fa-solid fa-check-double"></i> Đã xử lý & Phản hồi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('settings-modal')">×</button>
+            <h2><i class="fa-solid fa-sliders" style="color: #3b82f6;"></i> Cấu Hình Danh Mục Nghiệp Vụ</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 20px;">Quản trị viên thiết lập tối đa 6 hình thức bạo lực chính để học sinh lựa chọn khi gửi đơn.</p>
+            
+            <form onsubmit="addNewCategory(event)">
+                <div class="form-group">
+                    <label>Tên loại hình bạo lực học đường mới</label>
+                    <input type="text" id="new-category-name" class="form-control" placeholder="Ví dụ: Bạo lực cô lập xã hội" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fa-solid fa-plus"></i> Thêm mới danh mục</button>
+            </form>
+
+            <h3 style="font-size: 1rem; margin: 20px 0 10px 0;">Danh mục đang hỗ trợ khai báo:</h3>
+            <div id="category-list" style="display: flex; flex-direction: column; gap: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="error-modal">
+        <div class="modal-box err-modal">
+            <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+            <h2 style="justify-content: center; color: #b91c1c;">Cảnh báo hệ thống</h2>
+            <p id="err-message-desc" style="color: #475569; font-size: 0.95rem;">Chi tiết sự cố...</p>
+            <div>
+                <span class="err-code" id="err-code-tag">Mã lỗi: ERR-SCH-403</span>
+            </div>
+            <button class="btn btn-secondary" onclick="closeModal('error-modal')" style="margin-top: 20px; width: 100%; justify-content: center;">Tôi đã hiểu & Quay lại</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CẤU HÌNH DATABASE ĐỒNG BỘ VỚI TRANG GỬI ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEwDtp7vPV-wpmGajAXQYhkykFfTJWCGQ",
+            authDomain: "quan-ly-tai-khoan-bdc27.firebaseapp.com",
+            projectId: "quan-ly-tai-khoan-bdc27",
+            storageBucket: "quan-ly-tai-khoan-bdc27.firebasestorage.app",
+            messagingSenderId: "791483336221",
+            appId: "1:791483336221:web:d9fb15d04ecc85070aa8f4",
+            measurementId: "G-4QXC54PW8E"
+        };
+
+        // Chỉ khai báo app và db duy nhất MỘT lần ở đây để tránh lỗi trùng lặp Identifier 'db'
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+
+        // Biến trạng thái nội bộ
+        let reportsData = [];
+        let activeCategories = ["Bạo lực thể chất", "Bạo lực mạng", "Cô lập/Tẩy chay", "Bạo lực tinh thần/Verbal", "Tư vấn học đường"];
+        let currentRole = "Giám thị";
+        let selectedReportId = null;
+
+        google.charts.load('current', {'packages':['corechart']});
+
+        window.onload = function() {
+            switchRole('Giám thị');
+            listenToFirestore(); 
+        };
+
+        // --- 2. LẮNG NGHE REALTIME COLLECTION "bao_cao" ---
+        function listenToFirestore() {
+            db.collection("bao_cao").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+                reportsData = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    reportsData.push({
+                        id: doc.id,
+                        title: data.title || "Vụ việc không tiêu đề",
+                        category: data.category || "Chưa phân loại",
+                        content: data.content || "Nội dung phản ánh trống",
+                        senderName: data.isAnonymous ? "Học sinh Ẩn danh" : (data.creatorId || "Học sinh giấu tên"),
+                        isAnonymous: data.isAnonymous === true,
+                        date: data.createdAt || "Chưa xác định",
+                        status: data.status || "Chờ phản hồi",
+                        urgency: data.urgency || "Thông thường",
+                        attachmentName: data.attachmentName || null,
+                        resolution: data.comment || ""
+                    });
+                });
+                
+                updateDashboardStats();
+                renderTable();
+                drawChart();
+            }, (error) => {
+                console.error("Firestore Error: ", error);
+                triggerSystemError("ERR-SCH-500", "Lỗi đồng bộ dữ liệu. Đảm bảo rules bảo mật Firestore đã cho phép đọc/ghi.");
+            });
+        }
+
+        // --- 3. PHÂN QUYỀN TRUY CẬP ---
+        function switchRole(role) {
+            currentRole = role;
+            
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            const matchedBtn = Array.from(document.querySelectorAll('.role-btn')).find(btn => btn.innerText.includes(role));
+            if (matchedBtn) matchedBtn.classList.add('active');
+
+            const userTag = document.getElementById('current-user-tag');
+            userTag.innerText = `Quyền hạn: ${role}`;
+
+            if (role === 'Giáo viên') {
+                userTag.style.backgroundColor = "#3b82f6";
+                document.getElementById('btn-config-types').style.display = 'none';
+            } else if (role === 'Ban Giám hiệu') {
+                userTag.style.backgroundColor = "#10b981";
+                document.getElementById('btn-config-types').style.display = 'none';
+            } else {
+                userTag.style.backgroundColor = "#e11d48";
+                document.getElementById('btn-config-types').style.display = 'inline-flex';
+            }
+
+            renderTable();
+            updateDashboardStats();
+            drawChart();
+        }
+
+        function getFilteredRoleData() {
+            if (currentRole === 'Giáo viên') {
+                return reportsData.filter(r => !r.isAnonymous);
+            }
+            return reportsData;
+        }
+
+        // --- 4. HIỂN THỊ DANH SÁCH RA BẢNG ---
+        function renderTable() {
+            const tableBody = document.getElementById('report-table-body');
+            const searchVal = document.getElementById('search-box').value.toLowerCase();
+            const statusFilter = document.getElementById('filter-status').value;
+            const anonFilter = document.getElementById('filter-anon').value;
+
+            let data = getFilteredRoleData();
+
+            if (statusFilter !== 'ALL') {
+                data = data.filter(r => r.status === statusFilter);
+            }
+
+            if (anonFilter !== 'ALL') {
+                const checkAnon = anonFilter === "true";
+                data = data.filter(r => r.isAnonymous === checkAnon);
+            }
+
+            if (searchVal) {
+                data = data.filter(r => r.title.toLowerCase().includes(searchVal) || r.content.toLowerCase().includes(searchVal));
+            }
+
+            if (data.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 30px;">Không tìm thấy phản ánh nào phù hợp.</td></tr>`;
+                return;
+            }
+
+            let html = "";
+            data.forEach(r => {
+                let badgeClass = "status-pending";
+                if (r.status === "Đang xác minh") badgeClass = "status-investigating";
+                else if (r.status === "Đã giải quyết") badgeClass = "status-resolved";
+                else if (r.status === "Bác bỏ/Sai sự thật") badgeClass = "status-rejected";
+                else if (r.status === "Bản nháp") badgeClass = "status-anon";
+
+                let anonBadge = r.isAnonymous 
+                    ? `<span class="badge badge-anon"><i class="fa-solid fa-user-secret"></i> Ẩn danh</span>`
+                    : `<span class="badge badge-user"><i class="fa-solid fa-user-graduate"></i> Thường</span>`;
+
+                let urgencyColor = "#64748b";
+                if (r.urgency === "Nghiêm trọng") urgencyColor = "#d97706";
+                else if (r.urgency === "Nguy hiểm khẩn cấp") urgencyColor = "#dc2626";
+
+                html += `
+                    <tr>
+                        <td><strong>#${r.id.substring(0,6).toUpperCase()}</strong></td>
+                        <td>
+                            <div style="font-weight: 600; color: #0f172a;">${r.title}</div>
+                            <div style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">${r.content.substring(0, 60)}...</div>
+                        </td>
+                        <td>
+                            <span class="badge" style="background-color: #f1f5f9; color: #475569; margin-bottom: 4px;">${r.category}</span><br>
+                            <span class="badge" style="background-color: ${urgencyColor}; color: white; font-size: 0.75rem;">${r.urgency}</span>
+                        </td>
+                        <td>${anonBadge} <br> <span style="font-size: 0.8rem; color: #64748b;">${r.senderName}</span></td>
+                        <td>${r.date}</td>
+                        <td><span class="badge ${badgeClass}">${r.status}</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="openDetailModal('${r.id}')">
+                                <i class="fa-solid fa-folder-open"></i> Xử lý
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = html;
+        }
+
+        function updateDashboardStats() {
+            let visibleData = getFilteredRoleData();
+            document.getElementById('stat-total').innerText = visibleData.length;
+            document.getElementById('stat-pending').innerText = visibleData.filter(r => r.status === "Chờ phản hồi" || r.status === "Chờ xử lý").length;
+            document.getElementById('stat-resolved').innerText = visibleData.filter(r => r.status === "Đã giải quyết").length;
+            document.getElementById('stat-anon').innerText = visibleData.filter(r => r.isAnonymous).length;
+        }
+
+        function drawChart() {
+            let visibleData = getFilteredRoleData();
+            let anonCount = visibleData.filter(r => r.isAnonymous).length;
+            let normalCount = visibleData.length - anonCount;
+
+            const data = google.visualization.arrayToDataTable([
+                ['Hình thức gửi', 'Số lượng vụ việc'],
+                ['Báo cáo Ẩn danh', anonCount],
+                ['Báo cáo Công khai', normalCount]
+            ]);
+
+            const options = {
+                chartArea: { width: '90%', height: '80%' },
+                colors: ['#f43f5e', '#3b82f6'],
+                pieHole: 0.4,
+                legend: { position: 'bottom' }
+            };
+
+            const chart = new google.visualization.PieChart(document.getElementById('chart_div'));
+            chart.draw(data, options);
+        }
+
+        // --- 5. CHI TIẾT VỤ VIỆC & PHẢN HỒI ---
+        function openDetailModal(id) {
+            selectedReportId = id;
+            const report = reportsData.find(r => r.id === id);
+            if (!report) return;
+
+            document.getElementById('view-title').innerText = report.title;
+            document.getElementById('view-type').innerText = report.category + " (" + report.urgency + ")";
+            document.getElementById('view-date').innerText = report.date;
+            document.getElementById('view-content').innerText = report.content;
+            document.getElementById('resolution-comment').value = report.resolution;
+
+            const anonBadge = document.getElementById('view-anon-badge');
+            if (report.isAnonymous) {
+                anonBadge.innerText = "Học sinh ẩn danh";
+                anonBadge.className = "badge badge-anon";
+            } else {
+                anonBadge.innerText = `Học sinh: ${report.senderName}`;
+                anonBadge.className = "badge badge-user";
+            }
+
+            // Đồng bộ hiển thị tên tệp tin đính kèm
+            const mediaSection = document.getElementById('view-media-section');
+            const mediaContainer = document.getElementById('view-media-container');
+            if (report.attachmentName) {
+                mediaSection.style.display = 'block';
+                mediaContainer.innerHTML = `<i class="fa-solid fa-paperclip"></i> ${report.attachmentName}`;
+            } else {
+                mediaSection.style.display = 'none';
+                mediaContainer.innerHTML = '';
+            }
+
+            const actionContainer = document.getElementById('modal-actions-container');
+            if (currentRole === 'Ban Giám hiệu') {
+                actionContainer.style.display = 'none';
+            } else {
+                actionContainer.style.display = 'flex';
+            }
+
+            openModal('detail-modal');
+        }
+
+        function updateStatus(newStatus) {
+            const resolution = document.getElementById('resolution-comment').value.trim();
+
+            if ((newStatus === 'Đã giải quyết' || newStatus === 'Bác bỏ/Sai sự thật') && resolution === '') {
+                triggerSystemError("ERR-SCH-006", "Bạn cần phản hồi chi tiết biện pháp can thiệp cho học sinh.");
+                return;
+            }
+
+            db.collection("bao_cao").doc(selectedReportId).update({
+                status: newStatus,
+                comment: resolution 
+            }).then(() => {
+                closeModal('detail-modal');
+                alert(`Đã phản hồi & cập nhật trạng thái hồ sơ: [${newStatus}]`);
+            }).catch(err => {
+                triggerSystemError("ERR-SCH-501", "Lỗi cập nhật Firestore. Vui lòng kiểm tra lại kết nối mạng.");
+            });
+        }
+
+        // --- 6. XUẤT BẢN BÁO CÁO ---
+        function handleExport() {
+            let data = getFilteredRoleData();
+            if (data.length === 0) {
+                triggerSystemError("ERR-SCH-007", "Không có báo cáo nào để trích xuất.");
+                return;
+            }
+            alert(`Hệ thống đang trích xuất dữ liệu tổng hợp ${data.length} vụ việc...\n\n[MẬT] Đã đóng dấu bảo mật: "[TRƯỜNG HỌC AN TOÀN - BẢO MẬT DANH TÍNH]" thành công.`);
+        }
+
+        // --- 7. QUẢN LÝ DANH MỤC ---
+        function openSettingsModal() {
+            renderCategoryList();
+            openModal('settings-modal');
+        }
+
+        function renderCategoryList() {
+            const container = document.getElementById('category-list');
+            container.innerHTML = activeCategories.map(cat => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:10px; border-radius:8px; border: 1px solid #e2e8f0;">
+                    <strong>${cat}</strong>
+                    <button class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem;" onclick="removeCategory('${cat}')">
+                        <i class="fa-solid fa-trash"></i> Xóa
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addNewCategory(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-category-name').value.trim();
+
+            if (!name) return; 
+
+            if (activeCategories.length >= 6) {
+                triggerSystemError("ERR-SCH-009", "Hệ thống hỗ trợ kích hoạt tối đa 6 hình thức để học sinh dễ lựa chọn.");
+                return;
+            }
+
+            activeCategories.push(name);
+            document.getElementById('new-category-name').value = ""; 
+            renderCategoryList();
+        }
+
+        function removeCategory(name) {
+            activeCategories = activeCategories.filter(cat => cat !== name);
+            renderCategoryList();
+        }
+
+        // --- 8. ĐIỀU KHIỂN CHUNG ---
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function triggerSystemError(errCode, errMsg) {
+            document.getElementById('err-code-tag').innerText = "Mã lỗi: " + errCode;
+            document.getElementById('err-message-desc').innerText = errMsg;
+            openModal('error-modal');
+        }
+    </script>
+</body>
+</html>

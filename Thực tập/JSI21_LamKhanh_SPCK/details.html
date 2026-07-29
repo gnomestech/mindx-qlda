@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <title>Cyborg - Awesome HTML5 Template</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-cyborg-gaming.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+<!--
+
+TemplateMo 579 Cyborg Gaming
+
+https://templatemo.com/tm-579-cyborg-gaming
+
+-->
+  </head>
+
+<body>
+
+  <!-- ***** Preloader Start ***** -->
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+      <span class="dot"></span>
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <!-- ***** Preloader End ***** -->
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo.png" alt="">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Search End ***** -->
+                    <div class="search-input">
+                      <form id="search" action="#">
+                        <input type="text" placeholder="Type Something" id='searchText' name="searchKeyword" onkeypress="handle" />
+                        <i class="fa fa-search"></i>
+                      </form>
+                    </div>
+                    <!-- ***** Search End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse</a></li>
+                        <li><a href="details.html" class="active">Details</a></li>
+                        <li><a href="streams.html">Streams</a></li>
+                        <li><a href="profile.html">Game Library</a></li>
+                        <li class="auth-container">
+                            <!-- Auth Buttons (shown when not logged in) -->
+                            <div id="auth-buttons" class="auth-buttons">
+                                <button class="auth-btn secondary" onclick="openLoginModal()">Đăng nhập</button>
+                                <button class="auth-btn primary" onclick="openRegisterModal()">Đăng ký</button>
+                            </div>
+                            
+                            <!-- Profile Dropdown (shown when logged in) -->
+                            <div id="profile-dropdown" class="profile-dropdown">
+                                <div class="profile-trigger" onclick="toggleDropdown()">
+                                    <div id="user-info">
+                                        <div class="user-profile">
+                                            <img src="assets/images/avatar-01.jpg" alt="Profile" class="user-avatar">
+                                            <span class="user-name">User</span>
+                                        </div>
+                                    </div>
+                                    <i class="fa fa-chevron-down" id="dropdown-arrow"></i>
+                                </div>
+                                <div class="dropdown-menu" id="dropdown-menu">
+                                    <a href="profile.html" class="dropdown-item">
+                                        <i class="fa fa-user"></i>
+                                        Hồ sơ
+                                    </a>
+                                    <a href="#" class="dropdown-item" onclick="handleSignOut()">
+                                        <i class="fa fa-sign-out-alt"></i>
+                                        Đăng xuất
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>   
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="page-content">
+
+          <!-- ***** Featured Start ***** -->
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="feature-banner header-text">
+                <div class="row">
+                  <div class="col-lg-4">
+                    <img src="assets/images/feature-left.jpg" alt="" style="border-radius: 23px;">
+                  </div>
+                  <div class="col-lg-8">
+                    <div class="thumb">
+                      <img src="assets/images/feature-right.jpg" alt="" style="border-radius: 23px;">
+                      <a href="https://www.youtube.com/watch?v=r1b03uKWk_M" target="_blank"><i class="fa fa-play"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ***** Featured End ***** -->
+
+          <!-- ***** Details Start ***** -->
+          <div class="game-details">
+            <div class="row">
+              <div class="col-lg-12">
+                <h2>Fortnite Details</h2>
+              </div>
+              <div class="col-lg-12">
+                <div class="content">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="left-info">
+                        <div class="left">
+                          <h4>Fortnite</h4>
+                          <span>Sandbox</span>
+                        </div>
+                        <ul>
+                          <li><i class="fa fa-star"></i> 4.8</li>
+                          <li><i class="fa fa-download"></i> 2.3M</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="right-info">
+                        <ul>
+                          <li><i class="fa fa-star"></i> 4.8</li>
+                          <li><i class="fa fa-download"></i> 2.3M</li>
+                          <li><i class="fa fa-server"></i> 36GB</li>
+                          <li><i class="fa fa-gamepad"></i> Action</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <img src="assets/images/details-01.jpg" alt="" style="border-radius: 23px; margin-bottom: 30px;">
+                    </div>
+                    <div class="col-lg-4">
+                      <img src="assets/images/details-02.jpg" alt="" style="border-radius: 23px; margin-bottom: 30px;">
+                    </div>
+                    <div class="col-lg-4">
+                      <img src="assets/images/details-03.jpg" alt="" style="border-radius: 23px; margin-bottom: 30px;">
+                    </div>
+                    <div class="col-lg-12">
+                      <p>Cyborg Gaming is free HTML CSS website template provided by TemplateMo. This is Bootstrap v5.2.0 layout. You can make a <a href="https://paypal.me/templatemo" target="_blank">small contribution via PayPal</a> to info [at] templatemo.com and thank you for supporting. If you want to get the PSD source files, please contact us. Lorem ipsum dolor sit consectetur es dispic dipiscingei elit, sed doers eiusmod lisum hored tempor.</p>
+                    </div>
+                    <div class="col-lg-12">
+                      <div class="main-border-button">
+                        <a href="#">Download Fortnite Now!</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ***** Details End ***** -->
+
+          <!-- ***** Other Start ***** -->
+          <div class="other-games">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="heading-section">
+                  <h4><em>Other Related</em> Games</h4>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="item">
+                  <img src="assets/images/game-01.jpg" alt="" class="templatemo-item">
+                  <h4>Dota 2</h4><span>Sandbox</span>
+                  <ul>
+                    <li><i class="fa fa-star"></i> 4.8</li>
+                    <li><i class="fa fa-download"></i> 2.3M</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="item">
+                  <img src="assets/images/game-02.jpg" alt="" class="templatemo-item">
+                  <h4>Dota 2</h4><span>Sandbox</span>
+                  <ul>
+                    <li><i class="fa fa-star"></i> 4.8</li>
+                    <li><i class="fa fa-download"></i> 2.3M</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="item">
+                  <img src="assets/images/game-03.jpg" alt="" class="templatemo-item">
+                  <h4>Dota 2</h4><span>Sandbox</span>
+                  <ul>
+                    <li><i class="fa fa-star"></i> 4.8</li>
+                    <li><i class="fa fa-download"></i> 2.3M</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="item">
+                  <img src="assets/images/game-02.jpg" alt="" class="templatemo-item">
+                  <h4>Dota 2</h4><span>Sandbox</span>
+                  <ul>
+                    <li><i class="fa fa-star"></i> 4.8</li>
+                    <li><i class="fa fa-download"></i> 2.3M</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="item">
+                  <img src="assets/images/game-03.jpg" alt="" class="templatemo-item">
+                  <h4>Dota 2</h4><span>Sandbox</span>
+                  <ul>
+                    <li><i class="fa fa-star"></i> 4.8</li>
+                    <li><i class="fa fa-download"></i> 2.3M</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="item">
+                  <img src="assets/images/game-01.jpg" alt="" class="templatemo-item">
+                  <h4>Dota 2</h4><span>Sandbox</span>
+                  <ul>
+                    <li><i class="fa fa-star"></i> 4.8</li>
+                    <li><i class="fa fa-download"></i> 2.3M</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ***** Other End ***** -->
+
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <p>Copyright © 2036 <a href="#">Cyborg Gaming</a> Company. All rights reserved. 
+          
+          <br>Design: <a href="https://templatemo.com" target="_blank" title="free CSS templates">TemplateMo</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Đăng nhập</h3>
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="Nhập email của bạn" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="Nhập mật khẩu" required>
+          </div>
+          <button type="submit" class="form-btn">Đăng nhập</button>
+        </form>
+        
+        <div class="divider">
+          <span>hoặc</span>
+        </div>
+        
+        <button class="form-btn google" onclick="signInWithGoogle()">
+          <i class="fa fa-google"></i>
+          Đăng nhập với Google
+        </button>
+        
+        <div class="form-footer">
+          <p>Chưa có tài khoản? <a href="#" onclick="switchToRegister()">Đăng ký ngay</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Đăng ký</h3>
+        <span class="close" onclick="closeRegisterModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="registerEmail" placeholder="Nhập email của bạn" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" class="form-input" id="registerPassword" placeholder="Nhập mật khẩu (ít nhất 6 ký tự)" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Xác nhận mật khẩu</label>
+            <input type="password" class="form-input" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+          </div>
+          <button type="submit" class="form-btn">Đăng ký</button>
+        </form>
+        
+        <div class="divider">
+          <span>hoặc</span>
+        </div>
+        
+        <button class="form-btn google" onclick="signInWithGoogle()">
+          <i class="fa fa-google"></i>
+          Đăng ký với Google
+        </button>
+        
+        <div class="form-footer">
+          <p>Đã có tài khoản? <a href="#" onclick="switchToLogin()">Đăng nhập</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/isotope.min.js"></script>
+  <script src="assets/js/owl-carousel.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/popup.js"></script>
+  <script src="assets/js/custom.js"></script>
+
+  <script>
+    // Ensure AuthManager is initialized
+    document.addEventListener('DOMContentLoaded', function() {
+      // Wait for Firebase to be ready
+      setTimeout(() => {
+        if (window.auth && !window.authManager) {
+          console.log('Initializing AuthManager...');
+          window.authManager = new AuthManager();
+        }
+      }, 100);
+    });
+  </script>
+
+  <script>
+    // Modal functions
+    function openLoginModal() {
+      document.getElementById('loginModal').style.display = 'block';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').style.display = 'none';
+      document.getElementById('loginForm').reset();
+    }
+
+    function openRegisterModal() {
+      document.getElementById('registerModal').style.display = 'block';
+    }
+
+    function closeRegisterModal() {
+      document.getElementById('registerModal').style.display = 'none';
+      document.getElementById('registerForm').reset();
+    }
+
+    function switchToRegister() {
+      closeLoginModal();
+      openRegisterModal();
+    }
+
+    function switchToLogin() {
+      closeRegisterModal();
+      openLoginModal();
+    }
+
+    function signInWithGoogle() {
+      if (window.authManager) {
+        window.authManager.signInWithGoogle();
+        closeLoginModal();
+        closeRegisterModal();
+      }
+    }
+
+    async function handleSignOut() {
+      try {
+        console.log('handleSignOut called');
+        if (window.authManager) {
+          console.log('AuthManager found, calling signOut...');
+          await window.authManager.signOut();
+          console.log('Đăng xuất thành công');
+        } else {
+          console.error('AuthManager chưa được khởi tạo');
+          // Fallback: try direct Firebase signOut
+          if (window.auth) {
+            console.log('Trying direct Firebase signOut...');
+            await window.auth.signOut();
+            console.log('Direct Firebase signOut successful');
+          }
+        }
+      } catch (error) {
+        console.error('Lỗi khi đăng xuất:', error);
+      }
+    }
+
+    // Global function for testing from console
+    window.testSignOut = function() {
+      console.log('Testing signOut from console...');
+      handleSignOut();
+    }
+
+    // Global function for testing UI state
+    window.testUI = function() {
+      console.log('=== UI State Test ===');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const authButtons = document.getElementById('auth-buttons');
+      const userInfo = document.getElementById('user-info');
+      
+      console.log('Profile Dropdown:', {
+        element: profileDropdown,
+        display: profileDropdown ? profileDropdown.style.display : 'N/A',
+        classList: profileDropdown ? profileDropdown.classList.toString() : 'N/A',
+        visible: profileDropdown ? profileDropdown.offsetParent !== null : false,
+        hasShowClass: profileDropdown ? profileDropdown.classList.contains('show') : false
+      });
+      
+      console.log('Auth Buttons:', {
+        element: authButtons,
+        display: authButtons ? authButtons.style.display : 'N/A',
+        classList: authButtons ? authButtons.classList.toString() : 'N/A',
+        visible: authButtons ? authButtons.offsetParent !== null : false,
+        hasHiddenClass: authButtons ? authButtons.classList.contains('hidden') : false
+      });
+      
+      console.log('User Info:', {
+        element: userInfo,
+        innerHTML: userInfo ? userInfo.innerHTML : 'N/A'
+      });
+      
+      console.log('AuthManager:', {
+        exists: !!window.authManager,
+        currentUser: window.authManager ? window.authManager.currentUser : 'N/A'
+      });
+      
+      // Force update UI
+      if (window.authManager && typeof window.authManager.updateUI === 'function') {
+        console.log('Forcing UI update...');
+        window.authManager.updateUI();
+      }
+    }
+
+    // Toggle dropdown function
+    function toggleDropdown() {
+      const dropdownMenu = document.getElementById('dropdown-menu');
+      const dropdownArrow = document.getElementById('dropdown-arrow');
+      
+      if (dropdownMenu.style.display === 'block') {
+        dropdownMenu.style.display = 'none';
+        dropdownArrow.style.transform = 'rotate(0deg)';
+      } else {
+        dropdownMenu.style.display = 'block';
+        dropdownArrow.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const dropdownMenu = document.getElementById('dropdown-menu');
+      const dropdownArrow = document.getElementById('dropdown-arrow');
+      
+      if (profileDropdown && !profileDropdown.contains(event.target)) {
+        dropdownMenu.style.display = 'none';
+        dropdownArrow.style.transform = 'rotate(0deg)';
+      }
+    });
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const loginModal = document.getElementById('loginModal');
+      const registerModal = document.getElementById('registerModal');
+      
+      if (event.target === loginModal) {
+        closeLoginModal();
+      }
+      if (event.target === registerModal) {
+        closeRegisterModal();
+      }
+    }
+
+    // Form submissions
+    document.addEventListener('DOMContentLoaded', function() {
+      // Login form
+      document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        try {
+          await window.authManager.signIn(email, password);
+          closeLoginModal();
+        } catch (error) {
+          console.error('Login error:', error);
+        }
+      });
+
+      // Register form
+      document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('registerEmail').value;
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        
+        if (password !== confirmPassword) {
+          window.authManager.showMessage('Mật khẩu xác nhận không khớp!', 'error');
+          return;
+        }
+        
+        if (password.length < 6) {
+          window.authManager.showMessage('Mật khẩu phải có ít nhất 6 ký tự!', 'error');
+          return;
+        }
+        
+        try {
+          await window.authManager.signUp(email, password);
+          closeRegisterModal();
+        } catch (error) {
+          console.error('Register error:', error);
+        }
+      });
+
+      // Force UI update after DOM is ready
+      setTimeout(() => {
+        if (window.forceAuthUIUpdate) {
+          window.forceAuthUIUpdate();
+        }
+      }, 200);
+
+      // Additional initialization to ensure AuthManager is ready
+      setTimeout(() => {
+        if (!window.authManager && window.auth) {
+          console.log('AuthManager not found, initializing...');
+          window.authManager = new AuthManager();
+        }
+        if (window.forceAuthUIUpdate) {
+          window.forceAuthUIUpdate();
+        }
+      }, 500);
+    });
+  </script>
+
+  </body>
+
+</html>
