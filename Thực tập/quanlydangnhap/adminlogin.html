@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Quản Trị Hệ Thống</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #0d131d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-card {
+            background-color: #1a2332;
+            border-radius: 12px;
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid #2a3649;
+            text-align: center;
+        }
+
+        .admin-icon {
+            font-size: 48px;
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #e11d48;
+            box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #e11d48;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #be123c;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="admin-icon">🛡️</div>
+        <h2 class="title">Cổng Quản Trị Hệ Thống</h2>
+        <p class="subtitle">Dành riêng cho Ban Giám Thị & Quản trị viên</p>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label>Tài khoản Admin</label>
+                <input type="email" id="email" value="khanhdao@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu Quản trị</label>
+                <input type="password" id="password" placeholder="admin123" required>
+            </div>
+
+            <button type="submit" class="btn-submit">🔑 Truy Cập Trang Quản Lý</button>
+        </form>
+
+        <a href="login.html" class="back-link">← Quay lại trang dành cho Học sinh</a>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (email === "khanhdao@gmail.com" && password === "admin123") {
+                alert("Đăng nhập Admin thành công!");
+                window.location.href = "admin_dashboard.html";
+            } else {
+                alert("Mật khẩu thử nghiệm là: admin123");
+            }
+        });
+    </script>
+
+</body>
+</html>

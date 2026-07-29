@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường Học An Toàn - Kênh Phản Ánh Sự Việc</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* --- 1. GIAO DIỆN TRANG CHỦ & POPUP --- */
+        .navbar {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .navbar .logo {
+            color: #2b5b84;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, #d9e2ec, #f0f2f5);
+            min-height: calc(100vh - 54px);
+        }
+
+        .hero-section h1 {
+            color: #1b2a4a;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        /* Thẻ mô phỏng nội dung nền */
+        .mock-cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+            opacity: 0.5;
+        }
+        .mock-card {
+            background: white;
+            width: 300px;
+            height: 180px;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .mock-line {
+            background: #e1e4e8;
+            height: 12px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        /* CSS Khu vực Màn che & Hộp thoại Popup (Hiện giữa trung tâm) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(43, 58, 85, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-box {
+            background: white;
+            width: 90%;
+            max-width: 520px;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 20px;
+            color: #aaa;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .popup-box h2 {
+            color: #111;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .popup-box p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn-green {
+            background-color: #2b5b84; /* Màu xanh của nút Tư vấn/Hỏi đáp */
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: background 0.2s;
+        }
+        .btn-green:hover { background-color: #214666; }
+
+        .btn-orange {
+            background-color: #c47945; /* Màu cam của nút Báo cáo khẩn cấp */
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+        .btn-orange:hover { background-color: #ab6534; }
+
+        .later-link {
+            color: #888;
+            text-decoration: underline;
+            font-size: 13px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* --- 2. CẤU TRÚC BIỂU MẪU FORM --- */
+        .form-container {
+            display: none; /* Mặc định ẩn, hiện khi chọn luồng */
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .form-header h2 {
+            color: #1a2b49;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #f1f2f6;
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #fafafa;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+        }
+        .form-control::placeholder { color: #a0aec0; }
+        .form-control:focus { border-color: #2b5b84; }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* Tùy chọn Mức độ khẩn cấp */
+        .urgency-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+        }
+        .urgency-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            color: #4a5568;
+            text-align: center;
+        }
+        .urgency-btn.active {
+            background-color: #fdf3e9;
+            border-color: #c47945;
+            color: #c47945;
+        }
+
+        /* Khung đính kèm tệp */
+        .file-upload-box {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            background: #fafafa;
+            cursor: pointer;
+            color: #718096;
+            font-size: 13px;
+        }
+        .file-upload-box .icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        /* Nút phụ - Lưu nháp */
+        .btn-draft-action {
+            background-color: #e2e8f0;
+            color: #475569;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-draft-action:hover { background-color: #cbd5e1; }
+
+        /* Nút quay lại trang chủ */
+        .back-home-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2b5b84;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Hộp checkbox gửi ẩn danh */
+        .anon-checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .anon-checkbox-group input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* --- 3. TOAST THÔNG BÁO LỖI --- */
+        .error-toast {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            border-left: 4px solid #ef4444;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            padding: 16px;
+            border-radius: 8px;
+            z-index: 2000;
+            width: 350px;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .error-toast-content { flex: 1; }
+        .error-toast-title { font-weight: 700; font-size: 14px; color: #0f172a; margin-bottom: 4px; }
+        .error-toast-desc { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+        .error-toast-code { font-family: monospace; font-size: 10px; background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div id="mainPage">
+        <nav class="navbar">
+            <div class="logo">Trường Học An Toàn</div>
+            <div class="nav-links">
+                <a href="#">Trang chủ</a>
+                <a href="#">Giới thiệu</a>
+                <a href="#">Tài liệu hướng dẫn</a>
+                <a href="#">Hỗ trợ khẩn cấp</a>
+            </div>
+        </nav>
+        <div class="hero-section">
+            <h1>Cổng tiếp nhận phản ánh & hỗ trợ học sinh</h1>
+            <button class="btn-green" style="max-width: 250px;" onclick="openPopup()">Gửi yêu cầu hỗ trợ</button>
+            <div class="mock-cards">
+                <div class="mock-card">
+                    <div class="mock-line" style="width: 40%"></div>
+                    <div class="mock-line"></div>
+                    <div class="mock-line"></div>
+                </div>
+                <div class="mock-card">
+                    <div class="mock-line" style="width: 40%"></div>
+                    <div class="mock-line"></div>
+                    <div class="mock-line"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="popupModal">
+        <div class="popup-box">
+            <button class="close-btn" onclick="closePopup()">×</button>
+            <h2>Bạn cần hỗ trợ điều gì?</h2>
+            <p>Vui lòng chọn hình thức phù hợp để chúng tôi hỗ trợ bạn nhanh nhất.<br>Thông tin của bạn sẽ được bảo mật tuyệt đối.</p>
+            
+            <button class="btn-green" onclick="navigateToPage(1)">Liên hệ tư vấn tâm lý / Hỏi đáp</button>
+            
+            <button class="btn-orange" onclick="navigateToPage(2)">Báo cáo sự việc bạo lực học đường</button>
+            
+            <button class="later-link" onclick="closePopup()">Hủy bỏ</button>
+        </div>
+    </div>
+
+
+    <div class="form-container" id="page1">
+        <button class="back-home-btn" onclick="backToHome()">← Quay lại</button>
+        <div class="form-header">
+            <h2>Gửi câu hỏi / Đăng ký tư vấn</h2>
+            <p>Chia sẻ vấn đề của bạn để nhận sự tư vấn từ các thầy cô và chuyên gia tâm lý học đường</p>
+        </div>
+        <form id="consult-form">
+            <div class="form-group">
+                <label>Tiêu đề / Chủ đề cần tư vấn</label>
+                <input type="text" class="form-control" id="title-p1" placeholder="VD: Khó khăn trong việc hòa nhập với bạn bè mới" required>
+            </div>
+            <div class="form-group">
+                <label>Chi tiết câu chuyện của bạn</label>
+                <textarea class="form-control" id="content-p1" placeholder="Hãy viết những chia sẻ, áp lực hoặc câu hỏi của bạn tại đây để thầy cô lắng nghe..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Đính kèm hình ảnh/tài liệu liên quan (Nếu có - Tối đa 15MB)</label>
+                <input type="file" id="fileInput1" accept="image/*,.pdf,.doc,.docx" style="display: none;">
+                
+                <div class="file-upload-box" id="uploadBox1">
+                    <span class="icon">+</span><br>
+                    <span id="uploadText1">Chọn hình ảnh hoặc tài liệu đính kèm</span>
+                </div>
+                
+                <div id="previewContainer1" style="margin-top: 15px; text-align: center; display: none;">
+                    <p style="font-size: 13px; color: #2b5b84; margin-bottom: 5px; font-weight: 600;">Tệp tin đính kèm:</p>
+                    <div id="previewMedia1"></div>
+                    <button type="button" id="removeFileBtn1" style="margin-top: 8px; background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;">Xóa tệp</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-green">Gửi yêu cầu</button>
+            <button type="button" class="btn-draft-action" id="draftBtn1">Lưu bản nháp</button>
+        </form>
+    </div>
+
+
+    <div class="form-container" id="page2">
+        <button class="back-home-btn" onclick="backToHome()">← Quay lại</button>
+        <div class="form-header">
+            <h2>Báo cáo hành vi bạo lực học đường</h2>
+            <p style="color: #e74c3c; font-weight: 600;">Thông tin phản ánh của bạn sẽ được bảo mật danh tính và xử lý lập tức</p>
+        </div>
+        <form id="report-form">
+            <div class="form-group">
+                <label>Tiêu đề phản ánh sự việc</label>
+                <input type="text" class="form-control" id="title-p2" placeholder="VD: Có hành vi bắt nạt xảy ra tại khu vực sau nhà đa năng" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phân loại hành vi bạo lực</label>
+                <select class="form-control" id="category-p2" required>
+                    <option value="" disabled selected>-- Chọn loại hình sự việc --</option>
+                    <option value="Bạo lực thể chất">Bạo lực thể chất (Đánh đập, xô xát, cô lập vật lý...)</option>
+                    <option value="Bạo lực mạng">Bạo lực mạng (Bôi nhọ danh dự trực tuyến, đe dọa qua MXH...)</option>
+                    <option value="Cô lập/Tẩy chay">Cô lập/Tẩy chay (Lan truyền tin đồn ác ý, tẩy chay tập thể...)</option>
+                    <option value="Bạo lực tinh thần/Verbal">Bạo lực tinh thần/Verbal (Chửi bới, lăng mạ, miệt thị ngoại hình...)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả diễn biến sự việc xảy ra</label>
+                <textarea class="form-control" id="content-p2" placeholder="Ghi chi tiết: Thời gian, địa điểm, những người có liên quan và nội dung sự việc xảy ra..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Chế độ bảo mật danh tính</label>
+                <div class="anon-checkbox-group">
+                    <input type="checkbox" id="isAnonymous-p2" checked>
+                    <label for="isAnonymous-p2" style="font-weight: normal; margin-bottom: 0; font-size: 13.5px; color: #475569; cursor: pointer;">
+                        <strong>Gửi ẩn danh</strong> (Hệ thống sẽ che tên thật của bạn với ban giám hiệu)
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Mức độ khẩn cấp của sự việc</label>
+                <div class="urgency-options" id="urgencyGroup">
+                    <button type="button" class="urgency-btn" data-level="Thông thường">Thông thường</button>
+                    <button type="button" class="urgency-btn active" data-level="Nghiêm trọng">Nghiêm trọng</button>
+                    <button type="button" class="urgency-btn" data-level="Nguy hiểm khẩn cấp">Nguy hiểm khẩn cấp</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Bằng chứng hình ảnh / video / tài liệu đính kèm (Tối đa 15MB)</label>
+                <input type="file" id="fileInput2" accept="image/*,video/*,.pdf" style="display: none;">
+                
+                <div class="file-upload-box" id="uploadBox2">
+                    <span class="icon">+</span><br>
+                    <span id="uploadText2">Chọn hình ảnh/video bằng chứng để tải lên</span>
+                </div>
+                
+                <div id="previewContainer2" style="margin-top: 15px; text-align: center; display: none;">
+                    <p style="font-size: 13px; color: #2b5b84; margin-bottom: 5px; font-weight: 600;">Bằng chứng đã chọn:</p>
+                    <div id="previewMedia2"></div>
+                    <button type="button" id="removeFileBtn2" style="margin-top: 8px; background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;">Xóa tệp</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-orange">Gửi báo cáo ngay</button>
+            <button type="button" class="btn-draft-action" id="draftBtn2">Lưu bản nháp</button>
+        </form>
+    </div>
+
+    <div class="error-toast" id="error-toast">
+        <div style="color: #ef4444; font-size: 20px; margin-top: 2px;">⚠️</div>
+        <div class="error-toast-content">
+            <div class="error-toast-title">Cảnh báo hệ thống</div>
+            <div class="error-toast-desc" id="error-desc">Phát hiện lỗi xử lý dữ liệu.</div>
+            <span class="error-toast-code" id="error-code">ERR-SYS-500</span>
+        </div>
+        <button style="background: none; border: none; cursor: pointer; color: #64748b;" id="closeToastBtn">×</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Cấu hình Firebase gốc của dự án
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEwDtp7vPV-wpmGajAXQYhkykFfTJWCGQ",
+            authDomain: "quan-ly-tai-khoan-bdc27.firebaseapp.com",
+            projectId: "quan-ly-tai-khoan-bdc27",
+            storageBucket: "quan-ly-tai-khoan-bdc27.firebasestorage.app",
+            messagingSenderId: "791483336221",
+            appId: "1:791483336221:web:d9fb15d04ecc85070aa8f4",
+            measurementId: "G-4QXC54PW8E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ĐỊNH NGHĨA BIẾN ĐIỀU HƯỚNG TRÊN TRANG
+        const popupModal = document.getElementById('popupModal');
+        const mainPage = document.getElementById('mainPage');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+
+        // Khai báo các hàm điều hướng vào phạm vi toàn cục để HTML gọi được trực tiếp
+        window.openPopup = function() {
+            popupModal.style.display = 'flex';
+            mainPage.style.display = 'block';
+            page1.style.display = 'none';
+            page2.style.display = 'none';
+        }
+
+        window.closePopup = function() {
+            popupModal.style.display = 'none';
+        }
+
+        window.navigateToPage = function(pageNumber) {
+            closePopup();
+            mainPage.style.display = 'none';
+
+            if (pageNumber === 1) {
+                page1.style.display = 'block';
+                page2.style.display = 'none';
+            } else if (pageNumber === 2) {
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+            }
+            window.scrollTo(0, 0);
+        }
+
+        window.backToHome = function() {
+            page1.style.display = 'none';
+            page2.style.display = 'none';
+            mainPage.style.display = 'block';
+            openPopup();
+        }
+
+        // BIẾN LƯU TRỮ TỆP TIN ĐÃ CHỌN
+        let selectedFile1 = null;
+        let selectedFile2 = null;
+        let selectedUrgencyLevel = "Nghiêm trọng"; // Giá trị mặc định
+
+        // XỬ LÝ SỰ KIỆN MỨC ĐỘ KHẨN CẤP
+        const urgencyButtons = document.querySelectorAll('#urgencyGroup .urgency-btn');
+        urgencyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                urgencyButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                selectedUrgencyLevel = this.getAttribute('data-level');
+            });
+        });
+
+        // XỬ LÝ ĐÍNH KÈM TỆP TIN & GIỚI HẠN DUNG LƯỢNG (Tối đa 15MB)
+        const fileInput1 = document.getElementById('fileInput1');
+        const fileInput2 = document.getElementById('fileInput2');
+
+        document.getElementById('uploadBox1').addEventListener('click', () => fileInput1.click());
+        document.getElementById('uploadBox2').addEventListener('click', () => fileInput2.click());
+
+        fileInput1.addEventListener('change', (e) => handleFileSelect(e, 1));
+        fileInput2.addEventListener('change', (e) => handleFileSelect(e, 2));
+
+        function handleFileSelect(event, num) {
+            const file = event.target.files[0];
+            const previewContainer = document.getElementById('previewContainer' + num);
+            const previewMedia = document.getElementById('previewMedia' + num);
+            const uploadText = document.getElementById('uploadText' + num);
+
+            if (file) {
+                if (file.size > 15 * 1024 * 1024) {
+                    showError("Tệp tin hoặc bằng chứng vượt quá dung lượng quy định (Tối đa 15MB).", "ERR-RP-006");
+                    removeFile(num);
+                    return;
+                }
+                
+                if (num === 1) selectedFile1 = file;
+                if (num === 2) selectedFile2 = file;
+
+                uploadText.innerText = "Đã nhận diện: " + file.name;
+                previewMedia.innerHTML = `<span style="font-size:13px; color:#4a5568;">${file.name} (${(file.size/1024/1024).toFixed(2)} MB)</span>`;
+                previewContainer.style.display = 'block';
+            }
+        }
+
+        document.getElementById('removeFileBtn1').addEventListener('click', () => removeFile(1));
+        document.getElementById('removeFileBtn2').addEventListener('click', () => removeFile(2));
+
+        function removeFile(num) {
+            document.getElementById('fileInput' + num).value = '';
+            document.getElementById('uploadText' + num).innerText = 'Chọn hình ảnh hoặc tài liệu đính kèm';
+            document.getElementById('previewContainer' + num).style.display = 'none';
+            document.getElementById('previewMedia' + num).innerHTML = '';
+            if (num === 1) selectedFile1 = null;
+            if (num === 2) selectedFile2 = null;
+        }
+
+        // GỬI BÁO CÁO HOẶC LƯU BẢN NHÁP
+        document.getElementById('draftBtn1').addEventListener('click', () => processSubmission(1, "Bản nháp"));
+        document.getElementById('draftBtn2').addEventListener('click', () => processSubmission(2, "Bản nháp"));
+
+        document.getElementById('consult-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            processSubmission(1, "Chờ phản hồi");
+        });
+
+        document.getElementById('report-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            processSubmission(2, "Đang xác minh");
+        });
+
+        async function processSubmission(formNum, statusValue) {
+            const title = document.getElementById('title-p' + formNum).value.trim();
+            const content = document.getElementById('content-p' + formNum).value.trim();
+
+            if (!title || !content) {
+                showError("Vui lòng nhập đầy đủ Tiêu đề và Nội dung chi tiết của sự việc.", "ERR-RP-002");
+                return;
+            }
+
+            // Chống spam: kiểm tra xem tài khoản Lâm Khánh trong ngày hôm nay đã gửi biểu mẫu nào trùng tiêu đề chưa
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            try {
+                const q = query(
+                    collection(db, "bao_cao"),
+                    where("creatorId", "==", "Lâm Khánh"),
+                    where("createdAt", "==", todayStr),
+                    where("title", "==", title)
+                );
+                
+                const querySnapshot = await getDocs(q);
+                if (!querySnapshot.empty) {
+                    showError("Bạn đã gửi một phản ánh có tiêu đề tương tự trong ngày hôm nay. Ban giám hiệu đang tiến hành xử lý.", "ERR-RP-003");
+                    return;
+                }
+
+                // Thiết lập các trường dữ liệu mặc định và tùy chọn
+                let docData = {
+                    title: title,
+                    template: formNum === 1 ? "Tư vấn tâm lý" : "Báo cáo bạo lực",
+                    content: content,
+                    creatorId: "Lâm Khánh",
+                    status: statusValue,
+                    createdAt: todayStr,
+                    timestamp: serverTimestamp(),
+                    comment: "",
+                    category: formNum === 1 ? "Tư vấn học đường" : document.getElementById('category-p2').value,
+                    isAnonymous: formNum === 1 ? false : document.getElementById('isAnonymous-p2').checked,
+                    urgency: formNum === 1 ? "Thông thường" : selectedUrgencyLevel,
+                    attachmentName: ""
+                };
+
+                // Nếu có đính kèm tệp
+                const targetFile = formNum === 1 ? selectedFile1 : selectedFile2;
+                if (targetFile) {
+                    docData.attachmentName = targetFile.name; // Lưu tạm tên tệp đính kèm vào database
+                }
+
+                // Gửi dữ liệu đồng bộ lên collection "bao_cao"
+                await addDoc(collection(db, "bao_cao"), docData);
+
+                alert(`Gửi thông tin thành công! Hệ thống ghi nhận biểu mẫu dưới trạng thái [${statusValue}]. Ban giám hiệu và thầy cô sẽ phản hồi sớm nhất.`);
+                
+                // Đặt lại form và quay về trang chủ
+                if (formNum === 1) {
+                    document.getElementById('consult-form').reset();
+                    removeFile(1);
+                } else {
+                    document.getElementById('report-form').reset();
+                    removeFile(2);
+                }
+
+                page1.style.display = 'none';
+                page2.style.display = 'none';
+                mainPage.style.display = 'block';
+                closePopup();
+
+            } catch (error) {
+                console.error("Chi tiết lỗi Firebase: ", error);
+                showError("Lỗi kết nối đồng bộ cơ sở dữ liệu học đường. Vui lòng thử lại sau.", "ERR-SYS-101");
+            }
+        }
+
+        // HIỂN THỊ TOAST LỖI
+        function showError(msg, code) {
+            document.getElementById('error-desc').innerText = msg;
+            document.getElementById('error-code').innerText = code;
+            const toast = document.getElementById('error-toast');
+            toast.style.display = 'flex';
+            setTimeout(() => { hideErrorToast(); }, 6000);
+        }
+
+        document.getElementById('closeToastBtn').addEventListener('click', hideErrorToast);
+
+        function hideErrorToast() {
+            document.getElementById('error-toast').style.display = 'none';
+        }
+    </script>
+</body>
+</html>         9   

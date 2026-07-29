@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ban Giám Hiệu - Quản Lý Tài Khoản</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --surface: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Top Header */
+        .header-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Nút Chuyển Trang Báo Cáo thay thế nút Đăng Ký */
+        .btn-report-system {
+            padding: 8px 16px;
+            background-color: #2b5b84;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-report-system:hover {
+            background-color: #214666;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Stat Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .stat-info .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-info .value {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+
+        .stat-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .bg-blue { background: #eff6ff; color: #2563eb; }
+        .bg-emerald { background: #ecfdf5; color: #059669; }
+        .bg-rose { background: #fff1f2; color: #e11d48; }
+
+        /* Filter Section */
+        .filter-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Layout Main */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .panel-header {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Table Design */
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 480px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            background: #f8fafc;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr.user-row {
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        tr.user-row:hover {
+            background-color: #f1f5f9;
+        }
+
+        tr.user-row.active {
+            background-color: var(--primary-light);
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Badges & Buttons */
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tag-student { background: #f1f5f9; color: #475569; }
+        .tag-teacher { background: #e0e7ff; color: #3730a3; }
+        .tag-active { background: #dcfce7; color: #15803d; }
+        .tag-locked { background: #fee2e2; color: #b91c1c; }
+
+        .btn-action-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-edit { color: #2563eb; background: #eff6ff; }
+        .btn-lock { color: #d97706; background: #fffbeb; }
+        .btn-delete { color: #dc2626; background: #fef2f2; }
+
+        /* Detail Side */
+        .detail-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .detail-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .user-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .avatar-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .info-item .key { color: var(--text-muted); }
+        .info-item .val { font-weight: 600; color: var(--text-main); }
+
+        .detail-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-full {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            background: #fff;
+        }
+
+        .btn-full-primary { background: var(--primary); color: #fff; border: none; }
+        .btn-full-danger { color: #dc2626; border-color: #fca5a5; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- HEADER -->
+        <div class="header-card">
+            <div class="header-brand">
+                <div class="header-icon">🎓</div>
+                <div class="header-title">
+                    <h1>Hệ Thống Quản Lý Tài Khoản</h1>
+                    <p>Ban Giám Hiệu • Dành cho Học sinh & Giáo viên</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <!-- Thay nút Đăng ký thành nút Hệ Thống Báo Cáo -->
+                <a href="/quanlybaocao/admin.html" class="btn-report-system">📊 Hệ Thống Báo Cáo</a>
+                <a href="adminlogin.html" class="btn-logout">Đăng Xuất</a>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Tổng học sinh / Giáo viên</div>
+                    <div class="value" id="stat-total">0</div>
+                </div>
+                <div class="stat-badge-icon bg-blue">👥</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Đang hoạt động</div>
+                    <div class="value" id="stat-active">0</div>
+                </div>
+                <div class="stat-badge-icon bg-emerald">✅</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Đã bị khóa</div>
+                    <div class="value" id="stat-locked">0</div>
+                </div>
+                <div class="stat-badge-icon bg-rose">🔒</div>
+            </div>
+        </div>
+
+        <!-- BỘ LỌC TÌM KIẾM -->
+        <div class="filter-card">
+            <div class="form-group" style="flex: 2;">
+                <label>Tìm kiếm tài khoản</label>
+                <input type="text" id="search-input" class="form-control" placeholder="Nhập tên, email hoặc mã ID...">
+            </div>
+
+            <div class="form-group">
+                <label>Vai trò</label>
+                <select id="role-filter" class="form-control">
+                    <option value="">-- Tất cả vai trò --</option>
+                    <option value="Học sinh">Học sinh</option>
+                    <option value="Giáo viên">Giáo viên</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Trạng thái</label>
+                <select id="status-filter" class="form-control">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="Hoạt động">Hoạt động</option>
+                    <option value="Đã khóa">Đã khóa</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- BẢNG CHÍNH VÀ CHI TIẾT -->
+        <div class="content-layout">
+            
+            <!-- DANH SÁCH TÀI KHOẢN -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Danh sách tài khoản trong hệ thống</span>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">(Tự động đồng bộ)</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Họ & Tên / Email</th>
+                                <th>Vai trò</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <!-- JS Render -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CHI TIẾT TÀI KHOẢN -->
+            <div class="panel" id="detail-panel">
+                <div class="panel-header">Chi tiết tài khoản</div>
+                <div id="detail-content">
+                    <div class="detail-placeholder">
+                        <div style="font-size: 32px; margin-bottom: 8px;">👈</div>
+                        <p>Bấm chọn một tài khoản để xem thông tin chi tiết.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const initialUsers = [
+            { id: "HS001", name: "Nguyễn Văn A", email: "nguyenvana@gmail.com", role: "Học sinh", status: "Hoạt động", date: "15/02/2026" },
+            { id: "GV001", name: "Thầy Trần Văn Cường", email: "tvcuong@truong.edu.vn", role: "Giáo viên", status: "Hoạt động", date: "10/01/2026" },
+            { id: "HS002", name: "Trần Thị B", email: "tranthib@gmail.com", role: "Học sinh", status: "Đã khóa", date: "18/02/2026" },
+            { id: "HS003", name: "Lê Hoàng C", email: "hoangc@gmail.com", role: "Học sinh", status: "Hoạt động", date: "01/03/2026" }
+        ];
+
+        let users = [];
+        let selectedUserId = null;
+
+        const userTableBody = document.getElementById("user-table-body");
+        const detailContent = document.getElementById("detail-content");
+        const searchInput = document.getElementById("search-input");
+        const roleFilter = document.getElementById("role-filter");
+        const statusFilter = document.getElementById("status-filter");
+
+        // Lấy dữ liệu từ localStorage
+        function loadUsersFromStorage() {
+            const data = localStorage.getItem('app_users');
+            if (data) {
+                users = JSON.parse(data);
+            } else {
+                users = initialUsers;
+                saveUsersToStorage();
+            }
+        }
+
+        // Lưu dữ liệu vào localStorage
+        function saveUsersToStorage() {
+            localStorage.setItem('app_users', JSON.stringify(users));
+        }
+
+        // 1. Render bảng tài khoản
+        function renderUserTable() {
+            userTableBody.innerHTML = "";
+
+            const keyword = searchInput.value.toLowerCase().trim();
+            const selectedRole = roleFilter.value;
+            const selectedStatus = statusFilter.value;
+
+            const filteredUsers = users.filter(user => {
+                const matchKeyword = user.name.toLowerCase().includes(keyword) || 
+                                     user.email.toLowerCase().includes(keyword) || 
+                                     user.id.toLowerCase().includes(keyword);
+                const matchRole = selectedRole === "" || user.role === selectedRole;
+                const matchStatus = selectedStatus === "" || user.status === selectedStatus;
+
+                return matchKeyword && matchRole && matchStatus;
+            });
+
+            if (filteredUsers.length === 0) {
+                userTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 20px;">Không tìm thấy tài khoản phù hợp</td></tr>`;
+                updateStats();
+                return;
+            }
+
+            filteredUsers.forEach((user) => {
+                const isLocked = user.status === "Đã khóa";
+                const isSelected = user.id === selectedUserId;
+                const tagRoleClass = user.role === "Giáo viên" ? "tag-teacher" : "tag-student";
+
+                const tr = document.createElement("tr");
+                tr.className = `user-row ${isSelected ? 'active' : ''}`;
+                tr.onclick = () => selectUser(user.id);
+
+                tr.innerHTML = `
+                    <td>
+                        <div class="user-name">${user.name}</div>
+                        <div class="user-email">${user.email} (${user.id})</div>
+                    </td>
+                    <td><span class="tag ${tagRoleClass}">${user.role}</span></td>
+                    <td>
+                        <span class="tag ${isLocked ? 'tag-locked' : 'tag-active'}">${user.status}</span>
+                    </td>
+                    <td>
+                        <div class="btn-action-group" onclick="event.stopPropagation()">
+                            <button class="btn-sm btn-edit" onclick="editUser('${user.id}')">Sửa</button>
+                            <button class="btn-sm btn-lock" onclick="toggleLock('${user.id}')">${isLocked ? 'Mở' : 'Khóa'}</button>
+                            <button class="btn-sm btn-delete" onclick="deleteUser('${user.id}')">Xóa</button>
+                        </div>
+                    </td>
+                `;
+                userTableBody.appendChild(tr);
+            });
+
+            updateStats();
+        }
+
+        function selectUser(id) {
+            selectedUserId = id;
+            const u = users.find(user => user.id === id);
+            if (!u) return;
+
+            renderUserTable();
+
+            const firstLetter = u.name.charAt(0).toUpperCase();
+
+            detailContent.innerHTML = `
+                <div class="detail-card-content">
+                    <div class="user-profile-header">
+                        <div class="avatar-circle">${firstLetter}</div>
+                        <div>
+                            <h3 style="font-size: 16px; font-weight: 700;">${u.name}</h3>
+                            <p style="font-size: 12px; color: var(--text-muted);">${u.email}</p>
+                        </div>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-item"><span class="key">Mã định danh:</span><span class="val">${u.id}</span></div>
+                        <div class="info-item"><span class="key">Họ và tên:</span><span class="val">${u.name}</span></div>
+                        <div class="info-item"><span class="key">Email:</span><span class="val">${u.email}</span></div>
+                        <div class="info-item"><span class="key">Vai trò:</span><span class="val">${u.role}</span></div>
+                        <div class="info-item"><span class="key">Trạng thái:</span><span class="val">${u.status}</span></div>
+                        <div class="info-item"><span class="key">Ngày tạo:</span><span class="val">${u.date}</span></div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="btn-full btn-full-primary" onclick="alert('Đã reset mật khẩu gửi tới ${u.email}')">Đặt lại mật khẩu</button>
+                        <button class="btn-full btn-full-danger" onclick="toggleLock('${u.id}')">${u.status === 'Đã khóa' ? 'Mở khóa' : 'Khóa tài khoản'}</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleLock(id) {
+            const user = users.find(u => u.id === id);
+            if (user) {
+                user.status = user.status === "Hoạt động" ? "Đã khóa" : "Hoạt động";
+                saveUsersToStorage();
+                renderUserTable();
+                if (selectedUserId === id) selectUser(id);
+            }
+        }
+
+        function deleteUser(id) {
+            const user = users.find(u => u.id === id);
+            if (!user) return;
+
+            if (confirm(`Bạn có chắc muốn xóa tài khoản "${user.name}"?`)) {
+                users = users.filter(u => u.id !== id);
+                saveUsersToStorage();
+                if (selectedUserId === id) {
+                    selectedUserId = null;
+                    detailContent.innerHTML = `<div class="detail-placeholder"><p>Tài khoản đã được xóa.</p></div>`;
+                }
+                renderUserTable();
+            }
+        }
+
+        function editUser(id) {
+            const user = users.find(u => u.id === id);
+            if (!user) return;
+
+            const newName = prompt("Sửa tên tài khoản:", user.name);
+            if (newName && newName.trim() !== "") {
+                user.name = newName.trim();
+                saveUsersToStorage();
+                renderUserTable();
+                if (selectedUserId === id) selectUser(id);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById("stat-total").innerText = users.length;
+            document.getElementById("stat-active").innerText = users.filter(u => u.status === "Hoạt động").length;
+            document.getElementById("stat-locked").innerText = users.filter(u => u.status === "Đã khóa").length;
+        }
+
+        // Lắng nghe sự kiện
+        searchInput.addEventListener("input", renderUserTable);
+        roleFilter.addEventListener("change", renderUserTable);
+        statusFilter.addEventListener("change", renderUserTable);
+
+        // Khởi tạo
+        loadUsersFromStorage();
+        renderUserTable();
+    </script>
+</body>
+</html>

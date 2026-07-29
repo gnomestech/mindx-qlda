@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập / Đăng Ký - Trường Học An Toàn</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header-icon {
+            color: #e11d48;
+            font-size: 20px;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .title {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* Tab Đăng nhập / Đăng ký */
+        .tab-group {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background-color: #f0f5ff;
+            color: #0f172a;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #3b82f6;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2563eb;
+        }
+
+        .admin-link-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .admin-link {
+            color: #475569;
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .admin-link:hover {
+            color: #0f172a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="header">
+            <h2 class="title">
+                <span class="header-icon">🛡️</span> Trường Học An Toàn
+            </h2>
+            <p class="subtitle">Dành cho Học sinh & Giáo viên</p>
+        </div>
+
+        <!-- TAB CHUYỂN ĐỔI -->
+        <div class="tab-group">
+            <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Đăng Nhập</button>
+            <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Đăng Ký</button>
+        </div>
+
+        <!-- FORM ĐĂNG NHẬP -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email / Mã định danh</label>
+                <input type="text" id="loginEmail" placeholder="nguyenvana@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-submit">➔] Đăng Nhập</button>
+        </form>
+
+        <!-- FORM ĐĂNG KÝ -->
+        <form id="registerForm" class="hidden">
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input type="text" id="regName" placeholder="Nhập họ và tên..." required>
+            </div>
+
+            <div class="form-group">
+                <label>Email liên hệ</label>
+                <input type="email" id="regEmail" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Vai trò</label>
+                <select id="regRole" required>
+                    <option value="Học sinh">Học sinh</option>
+                    <option value="Giáo viên">Giáo viên</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="regPassword" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-submit">📝 Đăng Ký Tài Khoản</button>
+        </form>
+
+        <!-- NÚT CHUYỂN SANG TRANG ADMIN -->
+        <div class="admin-link-container">
+            <a href="adminlogin.html" class="admin-link">
+                👤 Bạn là Ban Giám thị / Admin? Đăng nhập tại đây
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu mẫu khởi tạo ban đầu nếu LocalStorage chưa có
+        const initialUsers = [
+            { id: "HS001", name: "Nguyễn Văn A", email: "nguyenvana@gmail.com", role: "Học sinh", status: "Hoạt động", date: "15/02/2026" },
+            { id: "GV001", name: "Thầy Trần Văn Cường", email: "tvcuong@truong.edu.vn", role: "Giáo viên", status: "Hoạt động", date: "10/01/2026" },
+            { id: "HS002", name: "Trần Thị B", email: "tranthib@gmail.com", role: "Học sinh", status: "Đã khóa", date: "18/02/2026" },
+            { id: "HS003", name: "Lê Hoàng C", email: "hoangc@gmail.com", role: "Học sinh", status: "Hoạt động", date: "01/03/2026" }
+        ];
+
+        function getUsers() {
+            const data = localStorage.getItem('app_users');
+            if (!data) {
+                localStorage.setItem('app_users', JSON.stringify(initialUsers));
+                return initialUsers;
+            }
+            return JSON.parse(data);
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+            } else {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+            }
+        }
+
+        // --- XỬ LÝ ĐĂNG KÝ ---
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const role = document.getElementById('regRole').value;
+
+            let users = getUsers();
+
+            // Kiểm tra email trùng
+            if (users.some(u => u.email === email)) {
+                alert("Email này đã được đăng ký trên hệ thống!");
+                return;
+            }
+
+            const prefix = role === "Giáo viên" ? "GV" : "HS";
+            const newId = prefix + String(users.length + 1).padStart(3, "0");
+            
+            const today = new Date();
+            const formattedDate = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+            const newUser = {
+                id: newId,
+                name: name,
+                email: email,
+                role: role,
+                status: "Hoạt động",
+                date: formattedDate
+            };
+
+            users.unshift(newUser);
+            localStorage.setItem('app_users', JSON.stringify(users));
+
+            alert(`Đăng ký thành công!\nMã định danh của bạn: ${newId}`);
+            document.getElementById('registerForm').reset();
+            switchTab('login');
+        });
+
+        // --- XỬ LÝ ĐĂNG NHẬP ---
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('loginEmail').value.trim();
+            let users = getUsers();
+
+            const found = users.find(u => u.email === input || u.id === input);
+            if (!found) {
+                alert("Không tìm thấy tài khoản!");
+                return;
+            }
+
+            if (found.status === "Đã khóa") {
+                alert("Tài khoản này đã bị khóa bởi Ban Giám Hiệu!");
+                return;
+            }
+
+            alert(`Xin chào ${found.name} (${found.role})! Đăng nhập thành công.`);
+        });
+    </script>
+
+</body>
+</html>
