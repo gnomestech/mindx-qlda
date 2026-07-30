@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xử lý vụ việc</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,sans-serif;
+}
+
+body{
+    background:#eef3f8;
+}
+
+header{
+    background:#2563eb;
+    color:white;
+    padding:18px;
+    font-size:25px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.container{
+    width:95%;
+    margin:20px auto;
+    display:flex;
+    gap:20px;
+}
+
+.left{
+    width:40%;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    padding:15px;
+}
+
+.right{
+    width:60%;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    padding:20px;
+}
+
+.search{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.search input,
+.search select{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.case{
+    border:1px solid #ddd;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.case:hover{
+    background:#f4f8ff;
+}
+
+.case h3{
+    color:#2563eb;
+}
+
+.case p{
+    margin-top:5px;
+    color:#555;
+}
+
+.status{
+    display:inline-block;
+    margin-top:8px;
+    padding:5px 10px;
+    border-radius:15px;
+    color:white;
+    font-size:13px;
+}
+
+.pending{
+    background:#ef4444;
+}
+
+.checking{
+    background:#f59e0b;
+}
+
+.processing{
+    background:#3b82f6;
+}
+
+.done{
+    background:#10b981;
+}
+
+.right h2{
+    margin-bottom:15px;
+    color:#2563eb;
+}
+
+.info{
+    margin-bottom:10px;
+}
+
+.info b{
+    display:inline-block;
+    width:160px;
+}
+
+textarea,
+select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    border:none;
+    padding:12px 18px;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.save{
+    background:#2563eb;
+}
+
+.reply{
+    background:#10b981;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.notice{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+HỆ THỐNG XỬ LÝ VỤ VIỆC BẠO LỰC HỌC ĐƯỜNG
+</header>
+
+<div class="container">
+
+<div class="left">
+
+<div class="search">
+
+<input type="text" id="search" placeholder="Tìm kiếm...">
+
+<select id="filter">
+
+<option>Tất cả</option>
+<option>Chưa xử lý</option>
+<option>Đang xác minh</option>
+<option>Đang xử lý</option>
+<option>Đã hoàn thành</option>
+
+</select>
+
+</div>
+
+<div id="list"></div>
+
+</div>
+
+<div class="right">
+
+<h2>Chi tiết vụ việc</h2>
+
+<div class="info"><b>Mã vụ việc:</b> <span id="id"></span></div>
+
+<div class="info"><b>Tiêu đề:</b> <span id="title"></span></div>
+
+<div class="info"><b>Thời gian:</b> <span id="time"></span></div>
+
+<div class="info"><b>Địa điểm:</b> <span id="place"></span></div>
+
+<div class="info"><b>Người báo cáo:</b> <span id="reporter"></span></div>
+
+<div class="info"><b>Mô tả:</b></div>
+
+<p id="content"></p>
+
+<br>
+
+<label>Mức độ</label>
+
+<select id="level">
+
+<option>Nhẹ</option>
+<option>Trung bình</option>
+<option>Nghiêm trọng</option>
+
+</select>
+
+<label>Trạng thái</label>
+
+<select id="status">
+
+<option>Chưa xử lý</option>
+<option>Đang xác minh</option>
+<option>Đang xử lý</option>
+<option>Đã hoàn thành</option>
+
+</select>
+
+<label>Ghi chú xử lý</label>
+
+<textarea rows="5" id="note"></textarea>
+
+<div class="buttons">
+
+<button class="save" onclick="saveCase()">Cập nhật</button>
+
+<button class="reply" onclick="reply()">Gửi phản hồi</button>
+
+</div>
+
+<div class="notice" id="notice"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let cases=[
+
+{
+id:"BL001",
+title:"Đánh nhau trong lớp",
+time:"05/07/2026",
+place:"Lớp 9A",
+reporter:"Ẩn danh",
+content:"Hai học sinh xảy ra xô xát trong giờ ra chơi.",
+status:"Chưa xử lý",
+level:"Nghiêm trọng"
+},
+
+{
+id:"BL002",
+title:"Bắt nạt trên mạng",
+time:"04/07/2026",
+place:"Facebook",
+reporter:"Nguyễn Văn A",
+content:"Học sinh bị xúc phạm trên mạng xã hội.",
+status:"Đang xác minh",
+level:"Trung bình"
+},
+
+{
+id:"BL003",
+title:"Xô đẩy tại sân trường",
+time:"03/07/2026",
+place:"Sân trường",
+reporter:"Ẩn danh",
+content:"Một nhóm học sinh xô đẩy nhau.",
+status:"Đang xử lý",
+level:"Nhẹ"
+}
+
+];
+
+let current=0;
+
+function badge(st){
+
+if(st=="Chưa xử lý")
+return "pending";
+
+if(st=="Đang xác minh")
+return "checking";
+
+if(st=="Đang xử lý")
+return "processing";
+
+return "done";
+
+}
+
+function render(){
+
+let keyword=document.getElementById("search").value.toLowerCase();
+
+let filter=document.getElementById("filter").value;
+
+let html="";
+
+cases.forEach((c,i)=>{
+
+if(
+(c.title.toLowerCase().includes(keyword)
+||c.id.toLowerCase().includes(keyword))
+&&
+(filter=="Tất cả"||filter==c.status)
+){
+
+html+=`
+<div class="case" onclick="showCase(${i})">
+
+<h3>${c.id}</h3>
+
+<p>${c.title}</p>
+
+<span class="status ${badge(c.status)}">${c.status}</span>
+
+</div>
+`;
+
+}
+
+});
+
+document.getElementById("list").innerHTML=html;
+
+}
+
+function showCase(i){
+
+current=i;
+
+let c=cases[i];
+
+id.innerHTML=c.id;
+
+title.innerHTML=c.title;
+
+time.innerHTML=c.time;
+
+place.innerHTML=c.place;
+
+reporter.innerHTML=c.reporter;
+
+content.innerHTML=c.content;
+
+status.value=c.status;
+
+level.value=c.level;
+
+note.value="";
+
+notice.innerHTML="";
+
+}
+
+function saveCase(){
+
+cases[current].status=status.value;
+
+cases[current].level=level.value;
+
+render();
+
+notice.innerHTML="✔ Cập nhật trạng thái vụ việc thành công.";
+
+}
+
+function reply(){
+
+alert("Đã gửi phản hồi đến người báo cáo.");
+
+}
+
+search.onkeyup=render;
+
+filter.onchange=render;
+
+render();
+
+showCase(0);
+
+</script>
+
+</body>
+</html>

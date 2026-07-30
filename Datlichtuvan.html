@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặt lịch tư vấn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+background:#edf4fb;
+}
+
+header{
+background:#2563eb;
+color:white;
+padding:18px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+width:90%;
+margin:30px auto;
+display:flex;
+gap:25px;
+}
+
+.left{
+flex:1;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.right{
+width:420px;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+h2{
+margin-bottom:20px;
+color:#2563eb;
+}
+
+label{
+display:block;
+margin-top:15px;
+margin-bottom:6px;
+font-weight:bold;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+color:white;
+}
+
+.book{
+background:#2563eb;
+}
+
+.book:hover{
+background:#1d4ed8;
+}
+
+.cancel{
+background:#ef4444;
+margin-top:10px;
+}
+
+.cancel:hover{
+background:#dc2626;
+}
+
+.card{
+border:1px solid #ddd;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+background:#fafafa;
+}
+
+.card p{
+margin:5px 0;
+}
+
+.success{
+margin-top:15px;
+padding:10px;
+background:#dcfce7;
+color:#166534;
+border-radius:8px;
+display:none;
+}
+
+.error{
+margin-top:8px;
+color:red;
+font-size:14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+ĐẶT LỊCH TƯ VẤN
+</header>
+
+<div class="container">
+
+<div class="left">
+
+<h2>Thông tin lịch tư vấn</h2>
+
+<label>Ngày tư vấn</label>
+
+<input type="date" id="date">
+
+<label>Khung giờ</label>
+
+<select id="time">
+<option value="">-- Chọn giờ --</option>
+<option>08:00 - 09:00</option>
+<option>09:00 - 10:00</option>
+<option>10:00 - 11:00</option>
+<option>13:30 - 14:30</option>
+<option>14:30 - 15:30</option>
+<option>15:30 - 16:30</option>
+</select>
+
+<label>Nội dung cần tư vấn</label>
+
+<textarea id="content" placeholder="Nhập nội dung..."></textarea>
+
+<div class="error" id="error"></div>
+
+<button class="book" onclick="bookSchedule()">
+Đặt lịch
+</button>
+
+<div class="success" id="success"></div>
+
+</div>
+
+<div class="right">
+
+<h2>Lịch của tôi</h2>
+
+<div id="history">
+
+<p>Chưa có lịch hẹn.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let schedules=[];
+
+function randomCode(){
+
+return "LH"+Math.floor(Math.random()*9000+1000);
+
+}
+
+function bookSchedule(){
+
+let date=document.getElementById("date").value;
+
+let time=document.getElementById("time").value;
+
+let content=document.getElementById("content").value.trim();
+
+let error=document.getElementById("error");
+
+let success=document.getElementById("success");
+
+error.innerHTML="";
+success.style.display="none";
+
+if(date==""||time==""){
+
+error.innerHTML="Vui lòng chọn ngày và giờ tư vấn.";
+
+return;
+
+}
+
+if(content==""){
+
+error.innerHTML="Vui lòng nhập nội dung cần tư vấn.";
+
+return;
+
+}
+
+let exist=schedules.find(x=>x.date==date&&x.time==time);
+
+if(exist){
+
+error.innerHTML="Khung giờ này đã được đặt. Vui lòng chọn giờ khác.";
+
+return;
+
+}
+
+let code=randomCode();
+
+let obj={
+
+code:code,
+
+date:date,
+
+time:time,
+
+content:content,
+
+status:"Đã đặt"
+
+};
+
+schedules.push(obj);
+
+showHistory();
+
+success.style.display="block";
+
+success.innerHTML=
+"Đặt lịch thành công!<br><br><b>Mã lịch hẹn: "+code+"</b>";
+
+document.getElementById("content").value="";
+
+}
+
+function showHistory(){
+
+let html="";
+
+if(schedules.length==0){
+
+html="<p>Chưa có lịch.</p>";
+
+}
+
+else{
+
+schedules.forEach((s,index)=>{
+
+html+=`
+
+<div class="card">
+
+<p><b>Mã:</b> ${s.code}</p>
+
+<p><b>Ngày:</b> ${s.date}</p>
+
+<p><b>Giờ:</b> ${s.time}</p>
+
+<p><b>Trạng thái:</b> ${s.status}</p>
+
+<button class="cancel"
+
+onclick="cancelSchedule(${index})">
+
+Hủy lịch
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("history").innerHTML=html;
+
+}
+
+function cancelSchedule(index){
+
+let ok=confirm("Bạn có chắc muốn hủy lịch tư vấn?");
+
+if(ok){
+
+schedules.splice(index,1);
+
+showHistory();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
