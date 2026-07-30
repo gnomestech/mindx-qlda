@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi báo cáo — Cổng BLHĐ</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<div id="site-nav"></div>
+
+<main class="max-w-2xl mx-auto px-4 py-10 w-full flex-grow">
+  <div class="mb-6">
+    <h1 class="font-display font-extrabold text-2xl text-slate-900">📝 Gửi phản ánh / Báo cáo sự việc</h1>
+    <p class="text-xs text-slate-500 mt-1">Thông tin phản ánh sẽ được gửi trực tiếp đến Ban Quản trị nhà trường để xử lý.</p>
+  </div>
+
+  <div id="successCard" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-4 mb-8">
+    <div class="text-4xl">🎉</div>
+    <h2 class="font-bold text-lg text-emerald-900">Gửi báo cáo thành công!</h2>
+    <p class="text-xs text-emerald-700">Hãy lưu lại mã hồ sơ dưới đây để tra cứu tiến trình xử lý:</p>
+    <div class="bg-white border border-emerald-300 rounded-xl p-3 inline-block font-mono font-extrabold text-xl text-emerald-800" id="createdCode">
+      HD-000000
+    </div>
+    <div>
+      <a id="trackLink" href="#" class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition">
+        🔍 Theo dõi sự việc này
+      </a>
+    </div>
+  </div>
+
+  <form id="reportForm" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
+    <div>
+      <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Hình thức gửi *</label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="border border-slate-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+          <input type="radio" name="mode" value="Ẩn danh" checked class="text-indigo-600">
+          <span class="text-xs font-semibold">🔒 Ẩn danh hoàn toàn</span>
+        </label>
+        <label class="border border-slate-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+          <input type="radio" name="mode" value="Công khai tên" class="text-indigo-600">
+          <span class="text-xs font-semibold">👤 Cung cấp thông tin</span>
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mức độ / Loại vụ việc *</label>
+      <select id="typeSelect" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600 transition">
+        <option value="prevent">Chặn từ xa (Nói xấu, cô lập, đe dọa trực tuyến, mâu thuẫn nhỏ...)</option>
+        <option value="support">Gỡ từ sớm (Bị bắt nạt hội đồng, tống tiền, bôi nhọ danh dự...)</option>
+        <option value="intervention">Xử lý dứt điểm (Xảy ra xô xát, hành hung vật lý, đập phá đồ đạc...)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Địa điểm xảy ra / Trường học *</label>
+      <input type="text" id="schoolInput" required placeholder="VD: THCS Lê Lợi - Khu vực sân thể thao" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600 transition">
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mô tả chi tiết sự việc *</label>
+      <textarea id="detailInput" rows="4" required placeholder="Nêu rõ thời gian, đối tượng liên quan và diễn biến nội dung sự việc..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600 transition"></textarea>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Link bằng chứng (Hình ảnh/Video/Tin nhắn)</label>
+      <input type="url" id="evidenceInput" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-600 transition">
+    </div>
+
+    <button type="submit" id="submitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-md transition cursor-pointer">
+      🚀 Gửi báo cáo ngay
+    </button>
+  </form>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+<script>
+  renderNav('report');
+  renderFooter();
+
+  const form = document.getElementById('reportForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successCard = document.getElementById('successCard');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    const typeKey = document.getElementById('typeSelect').value;
+    const school = document.getElementById('schoolInput').value.trim();
+    const detail = document.getElementById('detailInput').value.trim();
+    const evidence = document.getElementById('evidenceInput').value.trim();
+
+    // Generate random code HD-XXXXXX
+    const code = 'HD-' + Math.floor(100000 + Math.random() * 900000);
+    const user = currentUser();
+
+    const reportData = {
+      code: code,
+      mode: mode,
+      typeKey: typeKey,
+      typeLabel: INCIDENT_TYPE_MAP[typeKey],
+      school: school,
+      detail: detail,
+      evidence: evidence || 'Không có',
+      status: 'moi',
+      adminNote: '',
+      date: new Date().toISOString(),
+      userEmail: user ? user.email : 'Ẩn danh'
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Đang đẩy lên CSDL Cloud...';
+
+    try {
+      await addReportToFirebase(reportData);
+
+      // Save code locally to track page easily
+      const localReports = blhdGet(BLHD.KEYS.reports, []);
+      localReports.unshift(reportData);
+      blhdSet(BLHD.KEYS.reports, localReports);
+
+      form.classList.add('hidden');
+      document.getElementById('createdCode').textContent = code;
+      document.getElementById('trackLink').href = 'chi-tiet-bao-cao.html?code=' + code;
+      successCard.classList.remove('hidden');
+
+    } catch (err) {
+      alert('Không thể gửi báo cáo: ' + err.message);
+      submitBtn.disabled = false;
+      submitBtn.textContent = '🚀 Gửi báo cáo ngay';
+    }
+  });
+</script>
+</body>
+</html>

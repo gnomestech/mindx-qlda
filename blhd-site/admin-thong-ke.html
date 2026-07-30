@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý thông báo — Cổng BLHĐ</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<div id="site-nav"></div>
+
+<main class="max-w-4xl mx-auto px-4 py-10 w-full flex-grow">
+  <h1 class="font-display font-extrabold text-2xl md:text-3xl mb-1">Quản lý thông báo</h1>
+  <p class="text-slate-500 text-sm mb-6">Thông báo sẽ hiển thị công khai trên trang chủ cho toàn bộ học sinh.</p>
+
+  <form id="notifForm" class="bg-white border border-slate-200 rounded-2xl p-5 mb-8 space-y-3">
+    <input type="text" id="title" required placeholder="Tiêu đề thông báo" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+    <textarea id="body" required rows="3" placeholder="Nội dung thông báo..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+    <button type="submit" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-indigo-700 text-sm">+ Đăng thông báo</button>
+  </form>
+
+  <div id="notifList" class="space-y-3"></div>
+  <div id="emptyState" class="hidden text-center py-10 text-slate-400 text-sm">Chưa có thông báo nào.</div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+<script>
+  const admin = requireRole('admin');
+  if(admin){
+    renderNav('admin-notify');
+    renderFooter();
+
+    let notifs = blhdGet(BLHD.KEYS.notifications, []);
+    const notifList = document.getElementById('notifList');
+
+    function render(){
+      if(notifs.length === 0){
+        document.getElementById('emptyState').classList.remove('hidden');
+        notifList.innerHTML = '';
+        return;
+      }
+      document.getElementById('emptyState').classList.add('hidden');
+      notifList.innerHTML = notifs.map(n => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start justify-between gap-4">
+          <div>
+            <div class="text-xs text-slate-400 mb-1">${n.date}</div>
+            <h3 class="font-bold text-slate-800">${n.title}</h3>
+            <p class="text-sm text-slate-500 mt-1">${n.body}</p>
+          </div>
+          <button data-id="${n.id}" class="delBtn text-rose-500 text-xs font-semibold hover:text-rose-700 whitespace-nowrap">Xoá</button>
+        </div>`).join('');
+
+      document.querySelectorAll('.delBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-id'));
+          notifs = notifs.filter(n => n.id !== id);
+          blhdSet(BLHD.KEYS.notifications, notifs);
+          render();
+        });
+      });
+    }
+
+    document.getElementById('notifForm').addEventListener('submit', e => {
+      e.preventDefault();
+      notifs.unshift({
+        id: Date.now(),
+        title: document.getElementById('title').value.trim(),
+        body: document.getElementById('body').value.trim(),
+        date: new Date().toLocaleDateString('vi-VN')
+      });
+      blhdSet(BLHD.KEYS.notifications, notifs);
+      e.target.reset();
+      render();
+    });
+
+    render();
+  }
+</script>
+</body>
+</html>

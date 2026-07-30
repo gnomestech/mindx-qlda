@@ -1,0 +1,172 @@
+/* ============================================================
+   app.js — Cổng thông tin Bạo lực học đường (BLHĐ)
+   Lớp dữ liệu dùng chung (localStorage) + điều hướng + xác thực
+   ============================================================ */
+
+const BLHD = {
+  KEYS: {
+    reports: 'blhd_reports',
+    appointments: 'blhd_appointments',
+    notifications: 'blhd_notifications',
+    users: 'blhd_users',
+    session: 'blhd_session'
+  }
+};
+
+function blhdGet(key, fallback){
+  try{ const v = JSON.parse(localStorage.getItem(key)); return v === null ? fallback : v; }
+  catch(e){ return fallback; }
+}
+function blhdSet(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+/* Chuyển dữ liệu từ bản report.js gốc (key "shield_reports") sang key thống nhất, nếu có */
+(function migrateOldData(){
+  const old = localStorage.getItem('shield_reports');
+  if(old && !localStorage.getItem(BLHD.KEYS.reports)){
+    try{
+      const parsed = JSON.parse(old).map(r => Object.assign({status:'moi', adminNote:''}, r));
+      localStorage.setItem(BLHD.KEYS.reports, JSON.stringify(parsed));
+    }catch(e){}
+  }
+})();
+
+function seedIfEmpty(){
+  if(localStorage.getItem(BLHD.KEYS.reports) === null) blhdSet(BLHD.KEYS.reports, []);
+  if(localStorage.getItem(BLHD.KEYS.appointments) === null) blhdSet(BLHD.KEYS.appointments, []);
+  if(localStorage.getItem(BLHD.KEYS.users) === null){
+    blhdSet(BLHD.KEYS.users, [
+      {email:'admin@truong.edu.vn', pass:'admin123', name:'Quản trị viên nhà trường', role:'admin'}
+    ]);
+  }
+  if(localStorage.getItem(BLHD.KEYS.notifications) === null){
+    blhdSet(BLHD.KEYS.notifications, [
+      {id:1, title:'Ra mắt Cổng BLHĐ', body:'Học sinh có thể gửi báo cáo ẩn danh, theo dõi kết quả xử lý và đặt lịch tư vấn tâm lý ngay trên cổng thông tin.', date:new Date().toLocaleDateString('vi-VN')}
+    ]);
+  }
+}
+seedIfEmpty();
+
+const STATUS_MAP = {
+  moi:            {label:'Mới tiếp nhận',  cls:'bg-sky-100 text-sky-700'},
+  dang_xu_ly:     {label:'Đang xử lý',      cls:'bg-amber-100 text-amber-700'},
+  da_giai_quyet:  {label:'Đã giải quyết',   cls:'bg-emerald-100 text-emerald-700'}
+};
+const INCIDENT_TYPE_MAP = {
+  prevent:      'Chặn từ xa (nói xấu, cô lập, đe dọa trực tuyến, mâu thuẫn nhỏ)',
+  support:      'Gỡ từ sớm (bắt nạt hội đồng, tống tiền, bôi nhọ danh dự)',
+  intervention: 'Xử lý dứt điểm (xô xát, hành hung, đập phá đồ đạc)'
+};
+
+function statusBadge(status){
+  const s = STATUS_MAP[status] || STATUS_MAP.moi;
+  return `<span class="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${s.cls}">${s.label}</span>`;
+}
+
+function currentUser(){ return blhdGet(BLHD.KEYS.session, null); }
+function setCurrentUser(u){ blhdSet(BLHD.KEYS.session, u); }
+function logout(){ localStorage.removeItem(BLHD.KEYS.session); location.href = 'index.html'; }
+
+/* Bắt buộc đăng nhập với vai trò cụ thể, nếu không thì đưa về trang đăng nhập */
+function requireRole(role){
+  const u = currentUser();
+  if(!u || u.role !== role){
+    alert('Vui lòng đăng nhập bằng tài khoản quản trị viên để truy cập trang này.');
+    location.href = 'dang-nhap.html';
+    return null;
+  }
+  return u;
+}
+
+function fmtDate(d){
+  return new Date(d).toLocaleDateString('vi-VN') + ' ' + new Date(d).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'});
+}
+
+/* ── PARTICLES (hiệu ứng nền hero) ─────────────────────────── */
+function createParticles(containerId, count){
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  count = count || 30;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'p';
+    const size = Math.random()*4+2;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s;opacity:${Math.random()*0.5+0.1};`;
+    container.appendChild(p);
+  }
+}
+
+/* ── ĐIỀU HƯỚNG DÙNG CHUNG ─────────────────────────────────── */
+const NAV_LINKS = [
+  {href:'index.html', label:'Trang chủ', key:'home'},
+  {href:'gui-bao-cao.html', label:'Gửi báo cáo', key:'report'},
+  {href:'theo-doi-bao-cao.html', label:'Theo dõi báo cáo', key:'track'},
+  {href:'dat-lich-tu-van.html', label:'Đặt lịch tư vấn', key:'appointment'}
+];
+const ADMIN_LINKS = [
+  {href:'admin-dashboard.html', label:'Tổng quan', key:'admin-dashboard'},
+  {href:'admin-xu-ly-vu-viec.html', label:'Xử lý vụ việc', key:'admin-cases'},
+  {href:'admin-thong-bao.html', label:'Thông báo', key:'admin-notify'},
+  {href:'admin-thong-ke.html', label:'Thống kê', key:'admin-stats'}
+];
+
+function renderNav(activeKey){
+  const el = document.getElementById('site-nav');
+  if(!el) return;
+  const user = currentUser();
+  const isAdmin = user && user.role === 'admin';
+
+  const linkSet = isAdmin ? ADMIN_LINKS : NAV_LINKS;
+  const linksHtml = linkSet.map(l =>
+    `<a href="${l.href}" class="nav-link ${activeKey===l.key ? 'active':''}">${l.label}</a>`
+  ).join('');
+
+  const rightHtml = user
+    ? `<div class="flex items-center gap-3">
+         <span class="text-sm text-slate-600 hidden sm:inline">${isAdmin ? '🛡️ ' : '👤 '}${user.name}</span>
+         <button onclick="logout()" class="text-sm font-semibold text-rose-500 hover:text-rose-700">Đăng xuất</button>
+       </div>`
+    : `<div class="flex items-center gap-2">
+         <a href="dang-nhap.html" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 px-3 py-1.5">Đăng nhập</a>
+         <a href="dang-ky.html" class="text-sm font-semibold bg-indigo-600 text-white px-3.5 py-1.5 rounded-lg hover:bg-indigo-700">Đăng ký</a>
+       </div>`;
+
+  el.innerHTML = `
+  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2 font-display font-extrabold text-lg text-[var(--navy)]">
+        <span>🛡️</span><span>Cổng BLH<span class="text-indigo-600">Đ</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1">${linksHtml}</nav>
+      ${rightHtml}
+    </div>
+    <nav class="md:hidden flex items-center gap-1 px-4 pb-2 overflow-x-auto">${linksHtml}</nav>
+  </header>`;
+}
+
+function renderFooter(){
+  const el = document.getElementById('site-footer');
+  if(!el) return;
+  el.innerHTML = `
+  <footer class="bg-[var(--navy)] text-slate-300 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-2 font-display font-bold text-white text-base mb-2">🛡️ Cổng BLHĐ</div>
+        <p class="text-slate-400">Nền tảng an toàn để học sinh lên tiếng, tìm kiếm hỗ trợ và cùng nhà trường chấm dứt bạo lực học đường.</p>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-2">Liên kết nhanh</div>
+        <ul class="space-y-1.5 text-slate-400">
+          <li><a href="gui-bao-cao.html" class="hover:text-white">Gửi báo cáo ẩn danh</a></li>
+          <li><a href="theo-doi-bao-cao.html" class="hover:text-white">Theo dõi báo cáo</a></li>
+          <li><a href="dat-lich-tu-van.html" class="hover:text-white">Đặt lịch tư vấn tâm lý</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-2">Cần hỗ trợ khẩn cấp?</div>
+        <p class="text-slate-400">Tổng đài quốc gia bảo vệ trẻ em: <span class="text-white font-bold">111</span> (miễn phí, 24/7)</p>
+        <p class="text-slate-400 mt-1">Nguy hiểm tức thời, gọi ngay <span class="text-white font-bold">113 / 115</span></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-slate-500">© 2026 Cổng thông tin Bạo lực học đường · Dự án học tập MindX</div>
+  </footer>`;
+}

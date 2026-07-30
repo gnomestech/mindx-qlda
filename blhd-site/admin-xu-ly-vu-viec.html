@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xử lý vụ việc — Cổng BLHĐ</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+<div id="site-nav"></div>
+
+<main class="max-w-6xl mx-auto px-4 py-8 w-full flex-grow space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="font-display font-extrabold text-2xl text-slate-900">⚡ Quản lý & Xử lý vụ việc</h1>
+      <p class="text-xs text-slate-500 mt-1">Cập nhật tiến độ xử lý và ghi chú cho học sinh tra cứu</p>
+    </div>
+    <div>
+      <button onclick="loadCases()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+        🔄 Làm mới danh sách
+      </button>
+    </div>
+  </div>
+
+  <!-- Cases List -->
+  <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase font-bold">
+            <th class="py-3.5 px-4">Mã hồ sơ</th>
+            <th class="py-3.5 px-4">Mức độ / Loại</th>
+            <th class="py-3.5 px-4">Địa điểm</th>
+            <th class="py-3.5 px-4">Hình thức</th>
+            <th class="py-3.5 px-4">Trạng thái</th>
+            <th class="py-3.5 px-4 text-right">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="casesTable" class="text-xs divide-y divide-slate-100">
+          <tr>
+            <td colspan="6" class="py-8 text-center text-slate-400">Đang tải danh sách báo cáo từ Firebase...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Edit Case Modal -->
+<div id="editModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <h3 class="font-display font-bold text-base text-slate-900">Cập nhật hồ sơ <span id="modalCode" class="text-indigo-600"></span></h3>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg cursor-pointer">&times;</button>
+    </div>
+
+    <div class="space-y-3 text-xs">
+      <div>
+        <span class="font-bold text-slate-500 uppercase">Chi tiết vụ việc:</span>
+        <div id="modalDetail" class="mt-1 p-3 bg-slate-50 rounded-xl text-slate-700 leading-relaxed max-h-32 overflow-y-auto"></div>
+      </div>
+
+      <div>
+        <span class="font-bold text-slate-500 uppercase">Link bằng chứng:</span>
+        <div id="modalEvidence" class="mt-1 font-mono text-indigo-600 break-all"></div>
+      </div>
+
+      <hr class="border-slate-100 my-2">
+
+      <div>
+        <label class="block font-bold text-slate-700 uppercase mb-1">Trạng thái xử lý *</label>
+        <select id="modalStatus" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-xs focus:outline-none focus:border-indigo-600">
+          <option value="moi">Mới tiếp nhận</option>
+          <option value="dang_xu_ly">Đang xử lý</option>
+          <option value="da_giai_quyet">Đã giải quyết</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-bold text-slate-700 uppercase mb-1">Ghi chú từ Ban Quản trị / BGH</label>
+        <textarea id="modalAdminNote" rows="3" placeholder="Nhập chỉ đạo hoặc phản hồi để học sinh theo dõi..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-indigo-600"></textarea>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-2 pt-2">
+      <button onclick="closeModal()" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-200 cursor-pointer">Hủy</button>
+      <button id="saveBtn" onclick="saveCase()" class="px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl hover:bg-indigo-700 shadow-sm cursor-pointer">Lưu cập nhật</button>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/app.js"></script>
+<script>
+  requireRole('admin');
+
+  // Explicitly specify 'admin-cases' so the correct tab lights up in the top bar
+  renderNav('admin-cases');
+  renderFooter();
+
+  let currentDocId = null;
+  let allReports = [];
+
+  async function loadCases() {
+    const table = document.getElementById('casesTable');
+    table.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Đang tải danh sách báo cáo...</td></tr>`;
+
+    try {
+      allReports = await getReportsFromFirebase();
+
+      if (allReports.length === 0) {
+        table.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Chưa có vụ việc nào trong hệ thống.</td></tr>`;
+        return;
+      }
+
+      table.innerHTML = allReports.map((r, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-4 font-mono font-bold text-indigo-600">${r.code || 'HD-N/A'}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-700 max-w-[200px] truncate">${r.typeLabel || r.typeKey || 'N/A'}</td>
+          <td class="py-3.5 px-4 text-slate-600 max-w-[160px] truncate">${r.school || 'Chưa ghi'}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-500">${r.mode || 'Ẩn danh'}</td>
+          <td class="py-3.5 px-4">${statusBadge(r.status)}</td>
+          <td class="py-3.5 px-4 text-right">
+            <button onclick="openModal(${idx})" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+              ✏️ Cập nhật
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+    } catch (e) {
+      console.error(e);
+      table.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-rose-500">Không thể tải dữ liệu từ Firebase.</td></tr>`;
+    }
+  }
+
+  function openModal(index) {
+    const r = allReports[index];
+    currentDocId = r.id;
+
+    document.getElementById('modalCode').textContent = r.code || '';
+    document.getElementById('modalDetail').textContent = r.detail || 'Không có mô tả';
+    document.getElementById('modalEvidence').innerHTML = r.evidence && r.evidence.startsWith('http') 
+      ? `<a href="${r.evidence}" target="_blank" class="underline">${r.evidence}</a>` 
+      : (r.evidence || 'Không có');
+    
+    document.getElementById('modalStatus').value = r.status || 'moi';
+    document.getElementById('modalAdminNote').value = r.adminNote || '';
+
+    document.getElementById('editModal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('editModal').classList.add('hidden');
+    currentDocId = null;
+  }
+
+  async function saveCase() {
+    if (!currentDocId) return;
+
+    const newStatus = document.getElementById('modalStatus').value;
+    const adminNote = document.getElementById('modalAdminNote').value.trim();
+    const saveBtn = document.getElementById('saveBtn');
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Đang lưu...';
+
+    try {
+      await updateReportStatusInFirebase(currentDocId, newStatus, adminNote);
+      closeModal();
+      await loadCases();
+    } catch (e) {
+      alert('Không thể cập nhật: ' + e.message);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Lưu cập nhật';
+    }
+  }
+
+  loadCases();
+</script>
+</body>
+</html>

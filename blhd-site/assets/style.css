@@ -1,0 +1,40 @@
+:root{
+  --navy:#071A3E;
+  --navy2:#0B2454;
+  --blue:#1A56DB;
+  --sky:#38BDF8;
+  --mint:#06D6A0;
+}
+.font-display{font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+body{font-family:'Inter',system-ui,sans-serif;}
+
+.hero-navy{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(1100px 550px at 12% -15%, rgba(56,189,248,.28), transparent 60%),
+    radial-gradient(850px 480px at 92% 5%, rgba(6,214,160,.20), transparent 55%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.particles .p{position:absolute;bottom:-10px;background:#fff;border-radius:50%;animation:blhd-float linear infinite;}
+@keyframes blhd-float{
+  0%{transform:translateY(0);opacity:0;}
+  8%{opacity:1;}
+  100%{transform:translateY(-115vh);opacity:0;}
+}
+.glass{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(8px);
+}
+.shield-ring{
+  position:absolute;inset:-14px;border:1px solid rgba(56,189,248,.35);border-radius:9999px;
+}
+.bar-track{background:#eef2f7;border-radius:9999px;overflow:hidden;height:10px;}
+.bar-fill{height:100%;border-radius:9999px;transition:width .4s ease;}
+.nav-link{
+  padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#334155;
+}
+.nav-link:hover{background:#eef2ff;color:#1A56DB;}
+.nav-link.active{background:#EEF2FF;color:#1A56DB;}

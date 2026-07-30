@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang chủ — Cổng BLHĐ</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<div id="site-nav"></div>
+
+<!-- Firebase App (required) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<!-- Firebase Firestore -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<!-- Firebase Auth (optional) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<main class="flex-grow">
+  <!-- Hero Banner -->
+  <section class="hero-navy text-white py-16 md:py-24 px-4 relative">
+    <div id="particles" class="particles"></div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-sky-300 text-xs font-semibold mb-6">
+        <span>🛡️ Kênh tiếp nhận & phản ánh an toàn dành cho học sinh</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-4">
+        Cổng thông tin Bảo vệ & Hỗ trợ Học sinh
+      </h1>
+      <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Lên tiếng phản ánh bạo lực học đường hoàn toàn ẩn danh, nhận sự hỗ trợ kịp thời từ nhà trường và chuyên gia tư vấn tâm lý.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="gui-bao-cao.html" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-indigo-500/25 transition">
+          📝 Gửi báo cáo ngay
+        </a>
+        <a href="dat-lich-tu-van.html" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3.5 rounded-xl backdrop-blur transition border border-white/20">
+          📅 Đặt lịch tư vấn tâm lý
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notice Section -->
+  <section class="max-w-5xl mx-auto px-4 -mt-8 relative z-20 mb-12">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="font-display font-bold text-lg text-slate-800 mb-3 flex items-center gap-2">
+        <span>📢 Thông báo mới nhất</span>
+      </h2>
+      <div id="homeNotifs" class="space-y-3"></div>
+      <div id="noNotif" class="hidden text-sm text-slate-400 py-2">Hiện chưa có thông báo mới nào từ nhà trường.</div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="max-w-5xl mx-auto px-4 mb-16">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 transition hover:border-indigo-300">
+        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">🔒</div>
+        <h3 class="font-bold text-slate-800 text-lg mb-2">Bảo mật & Ẩn danh</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">Bạn có thể chọn ẩn danh 100% khi gửi phản ánh. Không lưu lại thông tin cá nhân trừ khi bạn chủ động cung cấp.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 transition hover:border-indigo-300">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">⚡</div>
+        <h3 class="font-bold text-slate-800 text-lg mb-2">Xử lý nhanh chóng</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">Mọi vụ việc được ban quản trị và nhà trường tiếp nhận, xác minh và xử lý theo quy trình bảo vệ nghiêm ngặt.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 transition hover:border-indigo-300">
+        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4">💚</div>
+        <h3 class="font-bold text-slate-800 text-lg mb-2">Tư vấn tâm lý</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">Đội ngũ tư vấn sẵn sàng lắng nghe, chia sẻ và đồng hành cùng bạn giải quyết các áp lực hay khúc mắc trường học.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+<script>
+  renderNav('home');
+  renderFooter();
+  createParticles('particles', 25);
+
+  const notifs = blhdGet(BLHD.KEYS.notifications, []);
+  const container = document.getElementById('homeNotifs');
+  const noNotif = document.getElementById('noNotif');
+
+  if(notifs.length === 0){
+    noNotif.classList.remove('hidden');
+  }else{
+    container.innerHTML = notifs.slice(0,3).map(n => `
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+          <span class="font-semibold text-indigo-600">Thông báo từ nhà trường</span>
+          <span>${n.date}</span>
+        </div>
+        <h4 class="font-bold text-slate-800 text-sm mb-1">${n.title}</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">${n.body}</p>
+      </div>
+    `).join('');
+  }
+</script>
+</body>
+</html>
+
+<script>
+  renderNav('home'); // or 'report', 'track', 'login', etc.
+  renderFooter();
+</script>

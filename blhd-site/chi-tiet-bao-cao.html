@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xử lý vụ việc — Cổng BLHĐ</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<div id="site-nav"></div>
+
+<main class="max-w-6xl mx-auto px-4 py-10 w-full flex-grow">
+  <h1 class="font-display font-extrabold text-2xl md:text-3xl mb-1">Xử lý vụ việc</h1>
+  <p class="text-slate-500 text-sm mb-6">Chọn một vụ việc để xem chi tiết và cập nhật trạng thái xử lý.</p>
+
+  <div class="grid lg:grid-cols-5 gap-6">
+    <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-4">
+      <div class="flex gap-2 mb-3">
+        <input type="text" id="searchInput" placeholder="Tìm theo mã hoặc nội dung..." class="flex-grow border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+        <select id="statusFilter" class="border border-slate-200 rounded-lg px-2 py-2 text-sm focus:outline-none focus:border-indigo-500">
+          <option value="">Tất cả</option>
+          <option value="moi">Mới tiếp nhận</option>
+          <option value="dang_xu_ly">Đang xử lý</option>
+          <option value="da_giai_quyet">Đã giải quyết</option>
+        </select>
+      </div>
+      <div id="caseList" class="space-y-2 max-h-[600px] overflow-y-auto"></div>
+      <div id="emptyList" class="hidden text-center py-10 text-slate-400 text-sm">Chưa có vụ việc nào.</div>
+    </div>
+
+    <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6" id="detailPanel">
+      <div id="noSelection" class="text-center py-24 text-slate-400 text-sm">← Chọn một vụ việc từ danh sách bên trái</div>
+      <div id="detailContent" class="hidden"></div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+<script>
+  const admin = requireRole('admin');
+  if(admin){
+    renderNav('admin-cases');
+    renderFooter();
+
+    let reports = blhdGet(BLHD.KEYS.reports, []);
+    const caseList = document.getElementById('caseList');
+    const search = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    let selectedCode = new URLSearchParams(location.search).get('code');
+
+    function renderList(){
+      const kw = search.value.toLowerCase().trim();
+      const st = statusFilter.value;
+      let data = reports.filter(r =>
+        (kw === '' || r.code.toLowerCase().includes(kw) || (r.detail||'').toLowerCase().includes(kw)) &&
+        (st === '' || r.status === st)
+      );
+      if(reports.length === 0){
+        document.getElementById('emptyList').classList.remove('hidden');
+        caseList.innerHTML = '';
+        return;
+      }
+      document.getElementById('emptyList').classList.add('hidden');
+      caseList.innerHTML = data.map(r => `
+        <div data-code="${r.code}" class="case-item border ${selectedCode===r.code ? 'border-indigo-400 bg-indigo-50':'border-slate-100'} rounded-xl p-3 cursor-pointer hover:border-indigo-300">
+          <div class="flex justify-between items-start gap-2">
+            <span class="font-mono text-xs font-bold text-indigo-700">${r.code}</span>
+            ${statusBadge(r.status)}
+          </div>
+          <p class="text-xs text-slate-500 mt-1 line-clamp-2">${(r.detail||'').slice(0,80)}</p>
+          <p class="text-[11px] text-slate-400 mt-1">${fmtDate(r.date)}</p>
+        </div>`).join('');
+
+      document.querySelectorAll('.case-item').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedCode = el.getAttribute('data-code');
+          history.replaceState(null, '', '?code=' + encodeURIComponent(selectedCode));
+          renderList();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail(){
+      const report = reports.find(r => r.code === selectedCode);
+      const noSel = document.getElementById('noSelection');
+      const content = document.getElementById('detailContent');
+      if(!report){
+        noSel.classList.remove('hidden');
+        content.classList.add('hidden');
+        return;
+      }
+      noSel.classList.add('hidden');
+      content.classList.remove('hidden');
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <h2 class="font-mono font-extrabold text-lg text-indigo-700">${report.code}</h2>
+            <p class="text-xs text-slate-400">${fmtDate(report.date)}</p>
+          </div>
+          ${statusBadge(report.status)}
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-sm mb-4">
+          <div><span class="text-xs text-slate-400 font-bold uppercase">Người gửi</span><p>${report.mode === 'Ẩn danh hoàn toàn' ? 'Ẩn danh' : (report.reporterName || '—')}</p></div>
+          <div><span class="text-xs text-slate-400 font-bold uppercase">Hình thức</span><p>${report.typeLabel || ''}</p></div>
+          <div class="sm:col-span-2"><span class="text-xs text-slate-400 font-bold uppercase">Địa điểm</span><p>${report.school || ''}</p></div>
+        </div>
+        <div class="mb-4">
+          <span class="text-xs text-slate-400 font-bold uppercase">Nội dung</span>
+          <p class="text-sm bg-slate-50 rounded-xl p-3 mt-1">${report.detail || ''}</p>
+        </div>
+        <label class="text-xs text-slate-400 font-bold uppercase block mb-1">Cập nhật trạng thái</label>
+        <select id="statusSelect" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm mb-3 focus:outline-none focus:border-indigo-500">
+          <option value="moi" ${report.status==='moi'?'selected':''}>Mới tiếp nhận</option>
+          <option value="dang_xu_ly" ${report.status==='dang_xu_ly'?'selected':''}>Đang xử lý</option>
+          <option value="da_giai_quyet" ${report.status==='da_giai_quyet'?'selected':''}>Đã giải quyết</option>
+        </select>
+        <label class="text-xs text-slate-400 font-bold uppercase block mb-1">Phản hồi cho học sinh</label>
+        <textarea id="noteInput" rows="3" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm mb-3 focus:outline-none focus:border-indigo-500">${report.adminNote || ''}</textarea>
+        <button id="saveBtn" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-indigo-700 text-sm">Lưu cập nhật</button>
+        <span id="savedMsg" class="hidden text-emerald-600 text-sm font-semibold ml-2">✓ Đã lưu</span>
+      `;
+
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        report.status = document.getElementById('statusSelect').value;
+        report.adminNote = document.getElementById('noteInput').value;
+        blhdSet(BLHD.KEYS.reports, reports);
+        document.getElementById('savedMsg').classList.remove('hidden');
+        renderList();
+      });
+    }
+
+    search.addEventListener('input', renderList);
+    statusFilter.addEventListener('change', renderList);
+
+    renderList();
+    renderDetail();
+  }
+</script>
+</body>
+</html>

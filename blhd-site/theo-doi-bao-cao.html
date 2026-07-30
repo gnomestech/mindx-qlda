@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi tiết báo cáo — Cổng BLHĐ</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<div id="site-nav"></div>
+
+<main class="max-w-3xl mx-auto px-4 py-10 w-full flex-grow">
+  <div class="mb-6 flex items-center justify-between">
+    <a href="theo-doi-bao-cao.html" class="text-sm text-indigo-600 font-semibold hover:underline">← Quay lại danh sách</a>
+    <span id="badgeBox"></span>
+  </div>
+
+  <div id="notFound" class="hidden bg-white border border-slate-200 rounded-2xl p-8 text-center">
+    <div class="text-4xl mb-3">🔍</div>
+    <h2 class="font-bold text-lg mb-1">Không tìm thấy báo cáo</h2>
+    <p class="text-sm text-slate-500 mb-4">Mã báo cáo không tồn tại hoặc chưa được lưu trên thiết bị này.</p>
+    <a href="theo-doi-bao-cao.html" class="inline-block bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-indigo-700">Trở lại theo dõi</a>
+  </div>
+
+  <div id="detailCard" class="hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+    <div class="border-b border-slate-100 pb-4">
+      <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Mã hồ sơ</span>
+      <h1 class="font-mono font-extrabold text-2xl text-indigo-700 mt-1" id="repCode"></h1>
+      <p class="text-xs text-slate-400 mt-1">Ngày gửi: <span id="repDate"></span></p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+      <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+        <span class="text-xs text-slate-400 font-bold uppercase block mb-1">Chế độ báo cáo</span>
+        <p class="font-semibold text-slate-800" id="repMode"></p>
+      </div>
+      <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+        <span class="text-xs text-slate-400 font-bold uppercase block mb-1">Hình thức sự việc</span>
+        <p class="font-semibold text-slate-800" id="repType"></p>
+      </div>
+    </div>
+
+    <div>
+      <span class="text-xs text-slate-400 font-bold uppercase block mb-1">Địa điểm xảy ra</span>
+      <p class="text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-100 font-medium" id="repSchool"></p>
+    </div>
+
+    <div>
+      <span class="text-xs text-slate-400 font-bold uppercase block mb-1">Mô tả chi tiết</span>
+      <div class="text-sm bg-slate-50 p-4 rounded-xl border border-slate-100 whitespace-pre-wrap leading-relaxed text-slate-700" id="repDetail"></div>
+    </div>
+
+    <div>
+      <span class="text-xs text-slate-400 font-bold uppercase block mb-1">Bằng chứng đính kèm</span>
+      <p class="text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-slate-600 font-mono text-xs" id="repEvidence"></p>
+    </div>
+
+    <div class="border-t border-slate-100 pt-6">
+      <h3 class="font-bold text-slate-800 mb-2">💬 Phản hồi từ nhà trường / Ban quản trị</h3>
+      <div id="adminNoteBox" class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-sm text-indigo-950">
+        <p id="repAdminNote" class="italic text-slate-500">Chưa có phản hồi từ ban quản trị.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+<script>
+  renderNav('track');
+  renderFooter();
+
+  const code = new URLSearchParams(location.search).get('code');
+  const reports = blhdGet(BLHD.KEYS.reports, []);
+  const report = reports.find(r => r.code === code);
+
+  if(!report){
+    document.getElementById('notFound').classList.remove('hidden');
+  }else{
+    document.getElementById('detailCard').classList.remove('hidden');
+    document.getElementById('badgeBox').innerHTML = statusBadge(report.status);
+    document.getElementById('repCode').textContent = report.code;
+    document.getElementById('repDate').textContent = fmtDate(report.date);
+    document.getElementById('repMode').textContent = report.mode || 'Ẩn danh';
+    document.getElementById('repType').textContent = report.typeLabel || '—';
+    document.getElementById('repSchool').textContent = report.school || '—';
+    document.getElementById('repDetail').textContent = report.detail || '';
+    document.getElementById('repEvidence').textContent = report.evidence || 'Không có';
+
+    if(report.adminNote && report.adminNote.trim() !== ''){
+      document.getElementById('repAdminNote').textContent = report.adminNote;
+      document.getElementById('repAdminNote').classList.remove('italic', 'text-slate-500');
+    }
+  }
+</script>
+</body>
+</html>
